@@ -28,7 +28,15 @@
                 @endcan
             @endcan
         @empty
-            <p class="py-8 text-sm text-slate-500">Belum ada materi.</p>
+            <div class="py-10 text-center">
+                <p class="font-semibold text-slate-800">Belum ada materi.</p>
+                @can('create', [\App\Models\Material::class, $course])
+                    <p class="mt-1 text-sm text-slate-500">Tambahkan materi agar mahasiswa dapat mulai belajar.</p>
+                    <a href="{{ route(auth()->user()->role . '.mata-kuliah.materials.create', $course) }}" class="mt-3 inline-flex rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">Tambah materi</a>
+                @else
+                    <p class="mt-1 text-sm text-slate-500">Materi yang tersedia akan muncul di sini.</p>
+                @endcan
+            </div>
         @endforelse
     </div>
     <div class="mt-5">{{ $materials->links() }}</div>

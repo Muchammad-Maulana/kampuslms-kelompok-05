@@ -1,8 +1,61 @@
-# Nama Proyek : LMS Kelompok 5 — A05
+# KampusLMS — LMS Kelompok 5 (A05)
+
+KampusLMS adalah aplikasi Laravel untuk mengelola kegiatan belajar kampus:
+mata kuliah, peserta, materi, tugas, pengumpulan, penilaian, notifikasi, rekap
+nilai, peringkat, dan lencana ketepatan waktu. Antarmuka web menggunakan Blade;
+API REST v1 terdokumentasi terpisah.
+
+## Teknologi dan pengembangan lokal
+
+- Laravel 12 dan PHP 8.2 atau lebih baru.
+- Blade dan Vite untuk halaman serta aset web.
+- SQLite sebagai konfigurasi awal lokal pada `.env.example`.
+- MySQL dan Docker untuk deployment Railway.
+- Laravel Sanctum untuk token API; queue database untuk pekerjaan notifikasi.
+
+Persiapan setelah PHP/Composer dan Node.js/npm tersedia:
+
+```powershell
+composer install
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+php artisan key:generate
+if (-not (Test-Path database\database.sqlite)) { New-Item -ItemType File database\database.sqlite | Out-Null }
+php artisan migrate --seed
+npm install
+npm.cmd run build
+```
+
+`.env.example` sudah memilih SQLite. Jika `database\database.sqlite` sudah ada,
+perintah `New-Item` tetap aman untuk file tersebut. Seeder lokal menghasilkan
+data demonstrasi dan tidak boleh dijalankan sembarangan pada database
+production. Untuk menjalankan aplikasi, gunakan dua terminal:
+
+```powershell
+php artisan serve
+php artisan queue:work
+```
+
+Gunakan `composer run dev` jika ingin menjalankan proses development yang
+disediakan proyek. Jalankan seluruh test dengan `php artisan test`.
+
+## Dokumentasi proyek
+
+- [API REST v1](docs/api.md)
+- [Panduan deployment Railway dan batas verifikasi production](docs/deployment.md)
+- [Dokumentasi debugging](docs/debugging.md)
+- [Dokumentasi keamanan](docs/keamanan.md)
+- [Laporan performa dan kolom pengukuran](docs/performa.md)
+- [Materi dan hasil Minggu 14](docs/minggu-14/)
+- [Materi Minggu 15](docs/minggu-15/)
+- [Jawaban Checkpoint Minggu 15](docs/minggu-15/latihan-checkpoint-minggu-15.md)
+- [Rencana integrasi end-to-end](docs/integrasi.md)
 
 ## Deployment
 
-Aplikasi production: [KampusLMS di Railway](https://kampuslms-kelompok-05-production.up.railway.app/).
+Aplikasi production tercatat di [KampusLMS Railway](https://kampuslms-kelompok-05-production.up.railway.app/).
+Perubahan lokal yang belum di-push dan di-deploy tidak otomatis mengubah
+production. Status bukti deploy, worker, storage persisten, serta verifikasi
+alur production dicatat pada [panduan deployment](docs/deployment.md).
 
 ## Fitur A05: Papan Peringkat dan Lencana
 
@@ -28,7 +81,12 @@ Tanpa worker, notifikasi tugas baru dan nilai yang sudah diberikan tetap mengant
 
 Lonceng notifikasi memperbarui jumlah yang belum dibaca setiap 30 detik. Halaman `/notifications` menampilkan notifikasi milik akun yang sedang masuk dan menyediakan aksi tandai dibaca. Rekap nilai tersedia di halaman detail course dosen dan menu **Rekap Nilai** mahasiswa.
 
-## Anggota dan Pembagian Peran
+## Catatan kontribusi historis
+
+Tabel berikut adalah catatan status Minggu 13, bukan pembagian kerja Minggu 15.
+Identitas commit bersama membatasi kemampuan untuk mengatribusikan seluruh
+pekerjaan historis. Kontribusi Minggu 15 tidak dirinci per anggota tanpa bukti
+yang dapat diverifikasi.
 
 | Anggota | Peran/status pada Minggu 13 |
 |---|---|
@@ -37,4 +95,33 @@ Lonceng notifikasi memperbarui jumlah yang belum dibaca setiap 30 detik. Halaman
 | [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | Kontributor historis; tidak aktif pada pengerjaan Minggu 13. |
 | [Muhammad Daffa Naufarrel Putranada (10241045)](https://github.com/Azroef) | Kontributor historis; tidak aktif pada pengerjaan Minggu 13. |
 
-Sebagian commit lama memakai identitas bersama `Kelompok 5`, sehingga riwayat Git tidak cukup untuk membagi semua pekerjaan lama ke anggota tertentu. Jumlah commit juga bukan satu-satunya ukuran kontribusi.
+Snapshot identitas author persis seperti yang dikeluarkan Git:
+
+```text
+git shortlog -sne --all
+```
+
+Snapshot berikut diambil pada 25 November 2026 dari branch
+`ci-milestone-m1`. Perbarui tabel sesudah ada commit baru.
+
+| Jumlah | Identitas author Git |
+|---:|---|
+| 261 | `Kelompok 5 <kelompok5@example.com>` |
+| 18 | `unknown <daffanaufarrel@gmail.com>` |
+| 14 | `Ling9ar <linggar.pramudya001@gmail.com>` |
+| 11 | `hanyouji-san <melodivarosa@gmail.com>` |
+| 9 | `Linggar Pramudya <linggar@example.com>` |
+| 7 | `Muchammad Maulana <10241043@student.itk.ac.id>` |
+| 5 | `Linggar Pramudya <linggar.pramudya001@gmail.com>` |
+| 5 | `Muchammad-Maulana <10241043@student.itk.ac.id>` |
+| 5 | `Muhammad Daffa Naufarrel P <daffanaufarrel@gmail.com>` |
+| 1 | `Azroef <daffanaufarrel@gmail.com>` |
+| 1 | `Muchammad Maulana <maulana@example.com>` |
+| 1 | `Muhammad-Daffa-Naufarrel-P <daffanaufarrel@gmail.com>` |
+
+Angka di atas adalah jumlah commit per **identitas Git**, bukan ukuran usaha
+atau bukti pembagian tugas. Banyak commit memakai author bersama `Kelompok 5`;
+beberapa orang juga memiliki lebih dari satu nama/email. Karena itu tabel roster
+di atas tidak dapat dipasangkan satu-ke-satu dengan shortlog tanpa bukti
+tambahan seperti pull request, catatan tugas, atau konfirmasi anggota. Perbarui
+snapshot setelah ada commit baru.

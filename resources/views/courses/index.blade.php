@@ -46,7 +46,23 @@
         @forelse ($courses as $course)
             <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-semibold text-blue-700">{{ $course->code }}</td><td class="px-6 py-4"><p class="font-semibold text-slate-900">{{ $course->name }}</p><p class="mt-1 text-xs capitalize text-slate-400">{{ $course->status }}</p></td><td class="px-6 py-4">{{ $course->sks }}</td><td class="px-6 py-4">{{ $course->lecturer?->name ?? 'Belum ditentukan' }}</td><td class="px-6 py-4 text-right"><div class="flex justify-end gap-2"><a href="{{ route($routePrefix . '.show', $course) }}" class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700">Detail</a>@can('update', $course)<a href="{{ route('admin.mata-kuliah.edit', $course) }}" class="rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700">Edit</a>@endcan @can('delete', $course)<form action="{{ route('admin.mata-kuliah.destroy', $course) }}" method="POST" onsubmit="return confirm('Hapus mata kuliah ini?')">@csrf @method('DELETE')<button type="submit" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">Hapus</button></form>@endcan</div></td></tr>
         @empty
-            <tr><td colspan="5" class="px-6 py-10 text-center text-slate-500">Belum ada mata kuliah.</td></tr>
+            <tr>
+                <td colspan="5" class="px-6 py-10 text-center">
+                    @if (request()->filled('q') || request()->filled('status'))
+                        <p class="font-semibold text-slate-800">Mata kuliah tidak ditemukan</p>
+                        <p class="mt-1 text-sm text-slate-500">Coba ubah kata kunci atau filter status.</p>
+                        <a href="{{ route($routePrefix . '.index') }}" class="mt-3 inline-flex rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Hapus filter</a>
+                    @else
+                        <p class="font-semibold text-slate-800">Belum ada mata kuliah.</p>
+                        @can('create', \App\Models\Course::class)
+                            <p class="mt-1 text-sm text-slate-500">Buat mata kuliah untuk mulai mengatur dosen dan peserta.</p>
+                            <a href="{{ route('admin.mata-kuliah.create') }}" class="mt-3 inline-flex rounded-lg bg-blue-600 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-700">Tambah mata kuliah</a>
+                        @else
+                            <p class="mt-1 text-sm text-slate-500">Mata kuliah yang tersedia untuk akun Anda akan muncul di sini.</p>
+                        @endcan
+                    @endif
+                </td>
+            </tr>
         @endforelse
     </tbody></table></div></div>
 

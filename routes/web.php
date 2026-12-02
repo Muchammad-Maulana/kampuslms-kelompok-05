@@ -33,7 +33,6 @@ Route::middleware('guest')->group(function () {
     Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
     Route::post('/reset-password', [PasswordResetController::class, 'update'])->name('password.update');
 });
-
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('mata-kuliah', CourseController::class)
         ->parameters(['mata-kuliah' => 'course'])
@@ -130,5 +129,3 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
             ->name('submissions.download');
     });
 });
-
-Route::get('/error', fn () => abort(404))->name('error');
