@@ -81,7 +81,7 @@ Seeder pengembangan membuat akun berikut (hanya tersedia setelah `--seed`):
 | Dosen | `dosen@kampuslms.test` | `password` |
 | Mahasiswa | `mahasiswa@kampuslms.test` | `password` |
 
-Kredensial demo tidak ditampilkan pada halaman login di luar lingkungan lokal. Untuk production, gunakan `DemoAccountSeeder` dengan password rahasia sesuai [docs/deployment.md](docs/deployment.md).
+Kredensial demo di atas hanya untuk lokal. Di Railway, isi `DEMO_ADMIN_PASSWORD`, `DEMO_LECTURER_PASSWORD`, dan `DEMO_STUDENT_PASSWORD`; pre-deploy menjalankan `demo:provision` sehingga akun demo dibuat otomatis dengan password tersebut. Detail ada di [docs/deployment.md](docs/deployment.md).
 
 ## Pengujian dan Kualitas Kode
 
@@ -95,7 +95,7 @@ CI di `.github/workflows/ci.yml` menjalankan pemeriksaan file environment, insta
 
 ## Deployment
 
-Panduan Railway, variabel environment, queue worker, volume berkas privat, dan checklist pasca-deploy tersedia di [docs/deployment.md](docs/deployment.md). Jangan menjalankan `migrate:fresh` atau seeder data demo pada production.
+Panduan Railway, variabel environment, queue worker, volume berkas privat, dan checklist pasca-deploy tersedia di [docs/deployment.md](docs/deployment.md). Jangan menjalankan `migrate:fresh` atau seluruh `DatabaseSeeder` pada production; gunakan `demo:provision` untuk akun demo.
 
 ## Dokumentasi
 

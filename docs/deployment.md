@@ -24,6 +24,10 @@ Panduan ini menjelaskan konfigurasi aplikasi dan langkah deploy menggunakan Dock
    APP_KEY=<hasilkan kunci acak untuk deployment ini; jangan gunakan kunci lokal atau contoh publik>
    APP_URL=https://${{RAILWAY_PUBLIC_DOMAIN}}
 
+   DEMO_ADMIN_PASSWORD=<password admin unik minimal 16 karakter>
+   DEMO_LECTURER_PASSWORD=<password dosen unik minimal 16 karakter>
+   DEMO_STUDENT_PASSWORD=<password mahasiswa unik minimal 16 karakter>
+
    DB_CONNECTION=mysql
    DB_HOST=${{MySQL.MYSQLHOST}}
    DB_PORT=${{MySQL.MYSQLPORT}}
@@ -40,21 +44,23 @@ Panduan ini menjelaskan konfigurasi aplikasi dan langkah deploy menggunakan Dock
    ```
 
    Buat APP_KEY untuk pertama kali dengan `php artisan key:generate --show` pada lingkungan lokal tepercaya, lalu masukkan hasilnya hanya ke Variables Railway. Jangan commit, kirim ke chat, atau gunakan ulang key di lingkungan lain. Setelah tersimpan, jangan membuat ulang key pada setiap deploy karena itu membatalkan sesi terenkripsi.
-4. `railway.json` menjalankan `php artisan migrate --force` sebagai pre-deploy command pada setiap rilis. Perintah ini hanya menjalankan migrasi yang belum diterapkan; **jangan** menjalankan `migrate:fresh` atau `db:seed` otomatis saat container start.
+4. `railway.json` menjalankan `php artisan migrate --force && php artisan demo:provision` sebagai pre-deploy command pada setiap rilis. Migrasi hanya menerapkan perubahan yang belum ada; `demo:provision` membuat atau menyegarkan tiga akun demo dari variabel `DEMO_*` secara idempoten. Jika salah satu variabel belum diisi, perintah hanya mencatat peringatan dan tidak membuat akun, sehingga deploy tetap berjalan tetapi login demo production belum tersedia. **Jangan** menjalankan `migrate:fresh` atau seluruh `DatabaseSeeder` saat container start.
 5. Generate public domain di Railway. Pastikan domain memakai HTTPS. Atur volume persisten pada service aplikasi ke `/var/www/html/storage/app/private` agar berkas privat tidak hilang saat container diganti. Volume Railway tidak otomatis dibagi dengan service lain.
 6. Deploy aplikasi. Health check harus mendapat respons sukses dari `/up`.
 
 ## Akun demo
 
-Seeder membuat akun `admin@kampuslms.test`, `dosen@kampuslms.test`, dan `mahasiswa@kampuslms.test`. Untuk menggunakannya di produksi, atur variabel `DEMO_ADMIN_PASSWORD`, `DEMO_LECTURER_PASSWORD`, dan `DEMO_STUDENT_PASSWORD` di Railway. Ketiganya harus berupa password berbeda, masing-masing minimal 16 karakter, dan tidak sama dengan `password`.
+Seeder lokal membuat akun `admin@kampuslms.test`, `dosen@kampuslms.test`, dan `mahasiswa@kampuslms.test` dengan password `password`. Di production, isi `DEMO_ADMIN_PASSWORD`, `DEMO_LECTURER_PASSWORD`, dan `DEMO_STUDENT_PASSWORD` di Railway. Ketiganya harus berbeda, masing-masing minimal 16 karakter, dan tidak sama dengan `password`.
 
-Jalankan seeder **satu kali secara manual** setelah migrasi dengan terminal Railway:
+`railway.json` menjalankan `php artisan demo:provision` otomatis saat pre-deploy. Perintah ini membuat akun demo bila belum ada dan menyegarkan password-nya sesuai variabel `DEMO_*` setiap kali deploy. Login production memakai email akun demo dan password dari variabel masing-masing, bukan password lokal `password`. Jika variabel berubah, deploy ulang agar password akun ikut diperbarui.
+
+Untuk menjalankan provisioning manual dari terminal Railway:
 
 ```bash
-php artisan db:seed --class=DemoAccountSeeder --force
+php artisan demo:provision
 ```
 
-Seeder produksi akan gagal secara eksplisit bila tiga password rahasia belum dikonfigurasi dengan aman. Jangan jalankan seluruh `DatabaseSeeder` di produksi: seeder tersebut menambahkan data demonstrasi dan bukan bagian dari tiap deployment. Setelah akun dibuat, hapus password variabel dari Railway bila tidak perlu dirotasi lagi; simpan password akun hanya di secret manager kelompok.
+Jangan jalankan seluruh `DatabaseSeeder` di produksi: seeder tersebut menambahkan data demonstrasi dan bukan bagian dari tiap deployment. Simpan password akun hanya di secret manager kelompok.
 
 ## Queue worker
 
@@ -124,6 +130,7 @@ Hindari menaruh password produksi dalam shell history. Jalankan pengujian setela
 | Apache crash dengan `More than one MPM loaded` | Pastikan deployment memakai commit terbaru; entrypoint memilih `mpm_prefork` saat container mulai dan gagal dengan pesan modul jika konfigurasi Apache masih bertentangan. |
 | Railway menampilkan 502 | Pastikan deployment aktif, `PORT` diteruskan ke Apache, konfigurasi health check `/up`, dan APP_KEY tersedia. Baca deploy log tanpa menyalakan `APP_DEBUG`. |
 | Error database saat pre-deploy | Periksa koneksi internal MySQL dan referensi Variables; jangan mengabaikan kegagalan `migrate --force`. |
+| Login akun demo production gagal | Pastikan `DEMO_ADMIN_PASSWORD`, `DEMO_LECTURER_PASSWORD`, dan `DEMO_STUDENT_PASSWORD` terisi, service memakai branch/commit terbaru, dan pre-deploy log menampilkan `Demo accounts provisioned.` tanpa peringatan variabel kosong. Jika perlu, jalankan `php artisan demo:provision` dari terminal Railway. |
 | HTTP 500 karena tabel `sessions` tidak ada | Pastikan migrasi MySQL telah berhasil. `railway.json` menjalankan `php artisan migrate --force` sebelum rilis; periksa pre-deploy log bila gagal. |
 | Tautan login/aset memakai HTTP di balik Railway | Pastikan aplikasi mempercayai forwarded headers proxy Railway dan `APP_URL` menunjuk domain HTTPS. Regression test forwarded HTTPS tersedia pada `tests/Feature/ExampleTest.php`. |
 | Request selain `/` menjadi 404 | Pastikan `mod_rewrite` aktif, `AllowOverride All` berlaku, dan DocumentRoot Apache adalah `/var/www/html/public`. |
@@ -140,5 +147,5 @@ Hindari menaruh password produksi dalam shell history. Jalankan pengujian setela
 - Hasil test-authz terhadap server produksi: **belum dijalankan**.
 - Worker Railway dan bukti status: **belum dikonfigurasi/diverifikasi**.
 - Volume persistent untuk berkas privat: **belum dikonfigurasi/diverifikasi**.
-- Akun demo production: **belum dibuat**.
+- Akun demo production: dibuat otomatis oleh pre-deploy bila `DEMO_*` tersedia; verifikasi login live: **belum dilakukan**.
 - Perangkat lain yang dipakai untuk pengujian serta masalah nyata dan penyelesaiannya: **isi setelah pengujian kelompok**.
