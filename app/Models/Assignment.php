@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
+use App\Support\DashboardCache;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
-use App\Support\DashboardCache;
 
 class Assignment extends Model
 {
@@ -15,6 +15,9 @@ class Assignment extends Model
     {
         static::saved(function (): void {
             DashboardCache::invalidate();
+        });
+        static::deleting(function (Assignment $assignment): void {
+            $assignment->submissions()->get()->each->delete();
         });
         static::deleted(function (): void {
             DashboardCache::invalidate();

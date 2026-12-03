@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Events\AssignmentPublished;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AssignmentResource;
 use App\Models\Assignment;
 use App\Models\Course;
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class AssignmentController extends Controller
 {
@@ -47,6 +49,10 @@ class AssignmentController extends Controller
             'created_by' => $request->user()->id,
         ]);
 
+        if ($assignment->status === 'published') {
+            AssignmentPublished::dispatch($assignment);
+        }
+
         return AssignmentResource::make($assignment->load('creator'))
             ->response()
             ->setStatusCode(201);
@@ -78,12 +84,17 @@ class AssignmentController extends Controller
             'status' => ['sometimes', 'in:draft,published'],
         ]);
 
+        $wasPublished = $assignment->status === 'published';
         $assignment->update($validated);
+
+        if (! $wasPublished && $assignment->status === 'published') {
+            AssignmentPublished::dispatch($assignment);
+        }
 
         return new AssignmentResource($assignment->load('creator'));
     }
 
-    public function destroy(Request $request, Course $course, Assignment $assignment): \Illuminate\Http\Response
+    public function destroy(Request $request, Course $course, Assignment $assignment): Response
     {
         abort_unless($assignment->course_id === $course->id, 404);
         $this->authorize('delete', $assignment);
@@ -112,6 +123,10 @@ class AssignmentController extends Controller
             'created_by' => $request->user()->id,
         ]);
 
+        if ($assignment->status === 'published') {
+            AssignmentPublished::dispatch($assignment);
+        }
+
         return AssignmentResource::make($assignment->load('creator'))
             ->response()
             ->setStatusCode(201);
@@ -120,6 +135,7 @@ class AssignmentController extends Controller
     public function updateStandalone(Request $request, Assignment $assignment): AssignmentResource
     {
         $this->authorize('update', $assignment);
+        $wasPublished = $assignment->status === 'published';
         $assignment->update($request->validate([
             'title' => ['sometimes', 'required', 'string', 'max:255'],
             'instructions' => ['sometimes', 'required', 'string'],
@@ -129,10 +145,14 @@ class AssignmentController extends Controller
             'status' => ['sometimes', 'in:draft,published'],
         ]));
 
+        if (! $wasPublished && $assignment->status === 'published') {
+            AssignmentPublished::dispatch($assignment);
+        }
+
         return new AssignmentResource($assignment->load('creator'));
     }
 
-    public function destroyStandalone(Request $request, Assignment $assignment): \Illuminate\Http\Response
+    public function destroyStandalone(Request $request, Assignment $assignment): Response
     {
         $this->authorize('delete', $assignment);
         $assignment->delete();

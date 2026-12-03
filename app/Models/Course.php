@@ -2,14 +2,13 @@
 
 namespace App\Models;
 
+use App\Support\DashboardCache;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use App\Models\User;
-use App\Support\DashboardCache;
 
 class Course extends Model
 {
@@ -19,6 +18,10 @@ class Course extends Model
     {
         static::saved(function (): void {
             DashboardCache::invalidate();
+        });
+        static::deleting(function (Course $course): void {
+            $course->materials()->get()->each->delete();
+            $course->assignments()->get()->each->delete();
         });
         static::deleted(function (): void {
             DashboardCache::invalidate();
