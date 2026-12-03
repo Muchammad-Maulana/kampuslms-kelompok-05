@@ -34,12 +34,12 @@
                                     <span class="ml-1 text-xs font-normal text-blue-700">(Kamu)</span>
                                 @endif
                             </td>
-                            <td class="px-5 py-4 text-slate-700">{{ $student->on_time_count }} dari {{ $student->submitted_count }} submission</td>
-                            <td class="px-5 py-4 text-slate-700">{{ number_format($student->on_time_percentage, 1) }}%</td>
+                            <td class="px-5 py-4 text-slate-700">{{ $student->on_time_count }} dari {{ $student->submitted_count }} pengumpulan</td>
+                            <td class="px-5 py-4 text-slate-700">{{ \App\Support\Labels::percent($student->on_time_percentage) }}</td>
                             <td class="px-5 py-4">
                                 <div class="flex flex-wrap gap-2">
                                     @forelse ($student->badges as $badge)
-                                        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800" title="{{ $badge['threshold'] }} submission tepat waktu">{{ $badge['name'] }}</span>
+                                        <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800" title="{{ $badge['threshold'] }} pengumpulan tepat waktu">{{ $badge['name'] }}</span>
                                     @empty
                                         <span class="text-slate-400">Belum ada</span>
                                     @endforelse

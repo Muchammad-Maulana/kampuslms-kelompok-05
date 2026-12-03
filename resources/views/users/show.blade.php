@@ -23,9 +23,10 @@
 
     <div class="max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <dl class="space-y-4 text-sm">
-            <div><dt class="text-slate-500">Role</dt><dd class="font-semibold capitalize text-slate-900">{{ $user->role }}</dd></div>
-            <div><dt class="text-slate-500">Course yang diajar</dt><dd class="font-semibold text-slate-900">{{ $user->taught_courses_count }}</dd></div>
-            <div><dt class="text-slate-500">Submission</dt><dd class="font-semibold text-slate-900">{{ $user->submissions_count }}</dd></div>
+            <div><dt class="text-slate-500">Peran</dt><dd class="font-semibold text-slate-900">{{ \App\Support\Labels::role($user->role) }}</dd></div>
+            <div><dt class="text-slate-500">NIM/NIP</dt><dd class="font-semibold text-slate-900">{{ $user->nim_nip ?: 'Belum diisi' }}</dd></div>
+            <div><dt class="text-slate-500">Mata kuliah yang diajar</dt><dd class="font-semibold text-slate-900">{{ $user->taught_courses_count }}</dd></div>
+            <div><dt class="text-slate-500">Pengumpulan</dt><dd class="font-semibold text-slate-900">{{ $user->submissions_count }}</dd></div>
         </dl>
     </div>
 

@@ -1,6 +1,6 @@
     @php
         $role = auth()->user()->role;
-        $roleLabel = $role === 'mahasiswa' ? 'Mahasiswa' : ucfirst($role);
+        $roleLabel = \App\Support\Labels::role($role);
         $roleDescription = match ($role) {
             'admin' => 'Kelola pengguna dan seluruh data akademik dalam satu portal.',
             'dosen' => 'Kelola mata kuliah dan pantau aktivitas pembelajaran Anda.',
@@ -84,7 +84,7 @@
                     <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 class="text-lg font-bold text-slate-900">Mata Kuliah Terbaru</h2>
-                            <p class="mt-1 text-sm text-slate-500">Course yang tersedia sesuai akses akun Anda.</p>
+                            <p class="mt-1 text-sm text-slate-500">Mata kuliah yang tersedia sesuai akses akun Anda.</p>
                         </div>
                         <a href="{{ route($courseIndexRoute) }}" class="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">Buka daftar mata kuliah</a>
                     </div>
@@ -98,7 +98,7 @@
                                 <span class="text-sm font-semibold text-blue-700">Lihat detail</span>
                             </a>
                         @empty
-                            <p class="py-6 text-sm text-slate-500">Belum ada mata kuliah yang tersedia untuk akun ini.</p>
+                            <x-empty-state compact title="Belum ada mata kuliah" message="Mata kuliah yang dapat Anda akses akan tampil di sini." />
                         @endforelse
                     </div>
                 </section>

@@ -49,7 +49,7 @@
         <label for="status" class="block text-sm font-semibold text-slate-700">Status</label>
         <select id="status" name="status" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2">
             @foreach (['draft', 'active', 'archived'] as $status)
-                <option value="{{ $status }}" @selected(old('status', $course?->status ?? 'draft') === $status)>{{ ucfirst($status) }}</option>
+                <option value="{{ $status }}" @selected(old('status', $course?->status ?? 'draft') === $status)>{{ \App\Support\Labels::status($status) }}</option>
             @endforeach
         </select>
     </div>

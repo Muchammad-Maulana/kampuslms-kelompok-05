@@ -27,7 +27,7 @@
             <select id="status" name="status" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:border-blue-500 focus:outline-none">
                 <option value="">Semua status</option>
                 @foreach (auth()->user()->role === 'mahasiswa' ? ['active'] : ['draft', 'active', 'archived'] as $status)
-                    <option value="{{ $status }}" @selected(request('status') === $status)>{{ ucfirst($status) }}</option>
+                    <option value="{{ $status }}" @selected(request('status') === $status)>{{ \App\Support\Labels::status($status) }}</option>
                 @endforeach
             </select>
         </div>
@@ -42,13 +42,27 @@
         <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p class="text-sm text-slate-500">Total SKS</p><p class="mt-1 text-2xl font-bold text-slate-900">{{ $totalSks }}</p></div>
     </div>
 
-    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="border-b border-slate-200 bg-slate-50"><tr><th class="px-6 py-4 font-semibold text-slate-500">Kode</th><th class="px-6 py-4 font-semibold text-slate-500">Mata Kuliah</th><th class="px-6 py-4 font-semibold text-slate-500">SKS</th><th class="px-6 py-4 font-semibold text-slate-500">Dosen</th><th class="px-6 py-4 text-right font-semibold text-slate-500">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100">
-        @forelse ($courses as $course)
-            <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-semibold text-blue-700">{{ $course->code }}</td><td class="px-6 py-4"><p class="font-semibold text-slate-900">{{ $course->name }}</p><p class="mt-1 text-xs capitalize text-slate-400">{{ $course->status }}</p></td><td class="px-6 py-4">{{ $course->sks }}</td><td class="px-6 py-4">{{ $course->lecturer?->name ?? 'Belum ditentukan' }}</td><td class="px-6 py-4 text-right"><div class="flex justify-end gap-2"><a href="{{ route($routePrefix . '.show', $course) }}" class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700">Detail</a>@can('update', $course)<a href="{{ route('admin.mata-kuliah.edit', $course) }}" class="rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700">Edit</a>@endcan @can('delete', $course)<form action="{{ route('admin.mata-kuliah.destroy', $course) }}" method="POST" onsubmit="return confirm('Hapus mata kuliah ini?')">@csrf @method('DELETE')<button type="submit" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">Hapus</button></form>@endcan</div></td></tr>
-        @empty
-            <tr><td colspan="5" class="px-6 py-10 text-center text-slate-500">Belum ada mata kuliah.</td></tr>
-        @endforelse
-    </tbody></table></div></div>
+    @php($hasFilters = request()->filled('q') || request()->filled('status'))
+
+    @if ($courses->isEmpty())
+        <x-empty-state
+            :title="$hasFilters ? 'Mata kuliah tidak ditemukan' : 'Belum ada mata kuliah'"
+            :message="$hasFilters ? 'Tidak ada mata kuliah yang cocok dengan pencarian atau filter Anda.' : 'Mata kuliah yang ditambahkan admin akan tampil di sini.'"
+        >
+            @if ($hasFilters)
+                <a href="{{ route($routePrefix . '.index') }}" class="inline-flex rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Reset pencarian</a>
+            @endif
+            @can('create', \App\Models\Course::class)
+                <a href="{{ route('admin.mata-kuliah.create') }}" class="inline-flex rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">Tambah Mata Kuliah</a>
+            @endcan
+        </x-empty-state>
+    @else
+        <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div class="overflow-x-auto"><table class="w-full text-left text-sm"><thead class="border-b border-slate-200 bg-slate-50"><tr><th class="px-6 py-4 font-semibold text-slate-500">Kode</th><th class="px-6 py-4 font-semibold text-slate-500">Mata Kuliah</th><th class="px-6 py-4 font-semibold text-slate-500">SKS</th><th class="px-6 py-4 font-semibold text-slate-500">Dosen</th><th class="px-6 py-4 text-right font-semibold text-slate-500">Aksi</th></tr></thead><tbody class="divide-y divide-slate-100">
+            @foreach ($courses as $course)
+                <tr class="hover:bg-slate-50"><td class="px-6 py-4 font-semibold text-blue-700">{{ $course->code }}</td><td class="px-6 py-4"><p class="font-semibold text-slate-900">{{ $course->name }}</p><p class="mt-1 text-xs text-slate-400">{{ \App\Support\Labels::status($course->status) }}</p></td><td class="px-6 py-4">{{ $course->sks }}</td><td class="px-6 py-4">{{ $course->lecturer?->name ?? 'Belum ditentukan' }}</td><td class="px-6 py-4 text-right"><div class="flex justify-end gap-2"><a href="{{ route($routePrefix . '.show', $course) }}" class="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700">Detail</a>@can('update', $course)<a href="{{ route('admin.mata-kuliah.edit', $course) }}" class="rounded-lg bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700">Edit</a>@endcan @can('delete', $course)<form action="{{ route('admin.mata-kuliah.destroy', $course) }}" method="POST" onsubmit="return confirm('Hapus mata kuliah ini?')">@csrf @method('DELETE')<button type="submit" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-semibold text-red-700">Hapus</button></form>@endcan</div></td></tr>
+            @endforeach
+        </tbody></table></div></div>
+    @endif
 
     <div class="mt-6">
         {{ $courses->links() }}

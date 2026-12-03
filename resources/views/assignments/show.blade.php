@@ -14,9 +14,9 @@
     <div class="max-w-3xl border-y border-slate-200 py-5">
         <p class="whitespace-pre-line text-slate-700">{{ $assignment->instructions }}</p>
         <dl class="mt-6 grid gap-4 text-sm sm:grid-cols-3">
-            <div><dt class="text-slate-500">Batas pengumpulan</dt><dd class="font-semibold">{{ $assignment->due_at->format('d M Y H:i') }}</dd></div>
+            <div><dt class="text-slate-500">Batas pengumpulan</dt><dd class="font-semibold">{{ $assignment->due_at->translatedFormat('d M Y H:i') }}</dd></div>
             <div><dt class="text-slate-500">Nilai maksimal</dt><dd class="font-semibold">{{ $assignment->max_score }}</dd></div>
-            <div><dt class="text-slate-500">Status</dt><dd class="font-semibold capitalize">{{ $assignment->status }}</dd></div>
+            <div><dt class="text-slate-500">Status</dt><dd class="font-semibold">{{ \App\Support\Labels::status($assignment->status) }}</dd></div>
         </dl>
     </div>
 
@@ -29,8 +29,8 @@
                     <div class="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
                         <p class="font-semibold">File terkirim:</p>
                         <p class="mt-1">{{ $submission->original_name }}</p>
-                        <p class="mt-1 text-xs text-slate-500">{{ number_format($submission->file_size / 1048576, 2) }} MB · {{ $submission->is_late ? 'Terlambat' : 'Tepat waktu' }}</p>
-                        <p class="mt-1 text-xs text-slate-500">Dikirim {{ $submission->submitted_at?->format('d M Y H:i') ?? 'belum tercatat' }}</p>
+                        <p class="mt-1 text-xs text-slate-500">{{ \App\Support\Labels::megabytes($submission->file_size) }} · {{ $submission->is_late ? 'Terlambat' : 'Tepat waktu' }}</p>
+                        <p class="mt-1 text-xs text-slate-500">Dikirim {{ $submission->submitted_at?->translatedFormat('d M Y H:i') ?? 'belum tercatat' }}</p>
                         <a class="mt-3 inline-flex rounded-md bg-blue-700 px-3 py-2 text-xs font-semibold text-white" href="{{ route('mahasiswa.submissions.download', $submission) }}">Unduh pengumpulan saya</a>
                     </div>
                     @if ($canSubmit)
@@ -53,8 +53,8 @@
                     @else
                         <div class="mt-4 rounded-lg bg-green-50 p-4 text-sm text-green-900">
                             <p class="font-semibold">Nilai: {{ $submission->grade->score }} / {{ $assignment->max_score }}</p>
-                            <p class="mt-2 font-semibold">Feedback dosen</p>
-                            <p class="mt-1 whitespace-pre-line">{{ $submission->grade->feedback ?: 'Tidak ada feedback.' }}</p>
+                        <p class="mt-2 font-semibold">Umpan balik dosen</p>
+                        <p class="mt-1 whitespace-pre-line">{{ $submission->grade->feedback ?: 'Tidak ada umpan balik.' }}</p>
                         </div>
                     @endif
                 @elseif ($canSubmit)
@@ -84,7 +84,7 @@
                             <div>
                                 <p class="font-semibold text-slate-900">{{ $student->name }}</p>
                                 @if ($submission)
-                                    <p class="text-sm text-slate-500">{{ $submission->original_name }} · {{ number_format($submission->file_size / 1048576, 2) }} MB · {{ $submission->submitted_at?->format('d M Y H:i') }}</p>
+                                    <p class="text-sm text-slate-500">{{ $submission->original_name }} · {{ \App\Support\Labels::megabytes($submission->file_size) }} · {{ $submission->submitted_at?->translatedFormat('d M Y H:i') }}</p>
                                 @else
                                     <p class="text-sm text-slate-500">Belum mengumpulkan</p>
                                 @endif
@@ -99,7 +99,7 @@
                         </div>
 
                         @if ($submission)
-                            <a class="mt-3 inline-flex rounded-md bg-blue-700 px-3 py-2 text-xs font-semibold text-white" href="{{ route(auth()->user()->role . '.submissions.download', $submission) }}">Unduh submission</a>
+                            <a class="mt-3 inline-flex rounded-md bg-blue-700 px-3 py-2 text-xs font-semibold text-white" href="{{ route(auth()->user()->role . '.submissions.download', $submission) }}">Unduh pengumpulan</a>
                         @endif
 
                         @if ($submission && $submission->note)
@@ -107,27 +107,31 @@
                         @endif
 
                         @if ($submission && !$submission->grade)
-                            <form action="{{ route(auth()->user()->role . '.mata-kuliah.assignments.submissions.grade', [$assignment->course, $assignment, $submission]) }}" method="POST" class="mt-4 space-y-3">
-                                @csrf
-                                <div>
-                                    <label for="score-{{ $submission->id }}" class="block text-sm font-semibold text-slate-700">Nilai</label>
-                                    <input id="score-{{ $submission->id }}" name="score" type="number" min="0" max="{{ $assignment->max_score }}" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
-                                </div>
-                                <div>
-                                    <label for="feedback-{{ $submission->id }}" class="block text-sm font-semibold text-slate-700">Feedback</label>
-                                    <textarea id="feedback-{{ $submission->id }}" name="feedback" rows="3" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Opsional"></textarea>
-                                </div>
-                                <button type="submit" class="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white">Simpan nilai</button>
-                            </form>
+                            @can('create', [\App\Models\Grade::class, $submission])
+                                <form action="{{ route(auth()->user()->role . '.mata-kuliah.assignments.submissions.grade', [$assignment->course, $assignment, $submission]) }}" method="POST" class="mt-4 space-y-3">
+                                    @csrf
+                                    <div>
+                                        <label for="score-{{ $submission->id }}" class="block text-sm font-semibold text-slate-700">Nilai</label>
+                                        <input id="score-{{ $submission->id }}" name="score" type="number" min="0" max="{{ $assignment->max_score }}" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+                                    </div>
+                                    <div>
+                                        <label for="feedback-{{ $submission->id }}" class="block text-sm font-semibold text-slate-700">Umpan balik</label>
+                                        <textarea id="feedback-{{ $submission->id }}" name="feedback" rows="3" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="Opsional"></textarea>
+                                    </div>
+                                    <button type="submit" class="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white">Simpan nilai</button>
+                                </form>
+                            @else
+                                <p class="mt-3 text-sm text-slate-500">Pengumpulan ini menunggu penilaian dosen pengampu.</p>
+                            @endcan
                         @elseif ($submission)
                             <div class="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
-                                <p class="font-semibold">Feedback</p>
-                                <p class="mt-1 whitespace-pre-line">{{ $submission->grade->feedback ?: 'Tidak ada feedback.' }}</p>
+                                <p class="font-semibold">Umpan balik</p>
+                                <p class="mt-1 whitespace-pre-line">{{ $submission->grade->feedback ?: 'Tidak ada umpan balik.' }}</p>
                             </div>
                         @endif
                     </div>
                 @empty
-                    <p class="mt-4 text-sm text-slate-500">Belum ada mahasiswa yang mengumpulkan tugas ini.</p>
+                    <x-empty-state compact title="Belum ada mahasiswa" message="Daftarkan mahasiswa ke mata kuliah agar pengumpulan tugas dapat dipantau di sini." />
                 @endforelse
             </div>
         @endif

@@ -28,9 +28,10 @@
             <div>
                 <label for="type" class="block text-sm font-semibold text-slate-700">Jenis</label>
                 <select id="type" name="type" required class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2">
-                    <option value="link" @selected(old('type', $material->type) === 'link')>Tautan</option>
-                    <option value="file" @selected(old('type', $material->type) === 'file')>Berkas</option>
+                    <option value="link" @selected(old('type', $material->type) === 'link')>{{ \App\Support\Labels::materialType('link') }}</option>
+                    <option value="file" @selected(old('type', $material->type) === 'file')>{{ \App\Support\Labels::materialType('file') }}</option>
                 </select>
+                <p class="mt-1 text-xs text-slate-500">Pilih Tautan untuk materi berupa URL, atau Berkas untuk mengunggah dokumen.</p>
                 @error('type')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
             </div>
             <div>

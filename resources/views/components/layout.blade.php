@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{{ $title ?? 'EduKampus' }}</title>
+    <title>{{ isset($title) ? $title.' — KampusLMS' : 'KampusLMS' }}</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -29,12 +29,12 @@
                 {{-- Logo dan nama aplikasi. --}}
                 <div class="flex items-center gap-3 px-2 mb-10">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-lg">
-                        E
+                        K
                     </div>
 
                     <div>
                         <h1 class="text-xl font-extrabold text-white">
-                            EduKampus
+                            KampusLMS
                         </h1>
                         <p class="text-[10px] text-slate-400 uppercase tracking-widest">
                             Portal Akademik
@@ -158,17 +158,25 @@
             <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
                 <div class="h-16 px-6 lg:px-8 flex items-center justify-between gap-4">
 
-                    <div class="relative w-full max-w-md">
-                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
-                            ⌕
-                        </span>
+                    @auth
+                        <form method="GET" action="{{ route(auth()->user()->role.'.mata-kuliah.index') }}" role="search" class="relative w-full max-w-md">
+                            <label for="global-search" class="sr-only">Cari mata kuliah</label>
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+                                <span class="material-symbols-outlined text-xl">search</span>
+                            </span>
 
-                        <input
-                            type="search"
-                            placeholder="Cari mata kuliah, materi, dosen..."
-                            class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border-0 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        >
-                    </div>
+                            <input
+                                id="global-search"
+                                name="q"
+                                type="search"
+                                value="{{ request()->routeIs(auth()->user()->role.'.mata-kuliah.index') ? request('q') : '' }}"
+                                placeholder="Cari mata kuliah..."
+                                class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border-0 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                        </form>
+                    @else
+                        <div class="w-full max-w-md"></div>
+                    @endauth
 
                     @auth
                     @php($unreadNotificationCount = auth()->user()->unreadNotifications()->count())
@@ -179,7 +187,7 @@
                         </a>
                         <div class="text-right">
                             <p class="text-sm font-semibold text-slate-800">
-                                {{ auth()->user()->role === 'mahasiswa' ? 'Mahasiswa' : ucfirst(auth()->user()->role) }}
+                                {{ \App\Support\Labels::role(auth()->user()->role) }}
                             </p>
                             <p class="text-xs text-slate-400">
                                 {{ auth()->user()->email }}
@@ -258,7 +266,7 @@
                             mobileBadge.classList.toggle('hidden', count === 0);
                         }
                     } catch (error) {
-                        console.error('Unable to refresh notification count.', error);
+                        console.error('Gagal memperbarui jumlah notifikasi.', error);
                     }
                 };
 

@@ -9,27 +9,37 @@
             <a href="{{ route(auth()->user()->role . '.mata-kuliah.assignments.create', $course) }}" class="rounded-md bg-blue-700 px-3 py-2 text-sm font-semibold text-white">Tambah tugas</a>
         @endcan
     </div>
-    <div class="divide-y divide-slate-200 border-y border-slate-200">
-        @forelse ($assignments as $assignment)
-            @can('view', $assignment)
-                <a href="{{ route(request()->routeIs('dosen.*') ? 'dosen.assignments.show' : (request()->routeIs('mahasiswa.*') ? 'mahasiswa.assignments.show' : 'admin.assignments.show'), $assignment) }}" class="block py-4 hover:bg-slate-50">
-                    <h2 class="font-semibold text-slate-900">{{ $assignment->title }}</h2>
-                    <p class="mt-1 text-sm text-slate-600">Batas {{ $assignment->due_at->format('d M Y H:i') }} · {{ ucfirst($assignment->status) }}</p>
-                </a>
-                @can('update', $assignment)
-                    <a href="{{ route(auth()->user()->role . '.assignments.edit', $assignment) }}" class="text-sm font-semibold text-blue-700">Edit</a>
-                @endcan
-                @can('delete', $assignment)
-                    <form action="{{ route(auth()->user()->role . '.assignments.destroy', $assignment) }}" method="POST" class="inline">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="ml-3 text-sm font-semibold text-red-700">Hapus</button>
-                    </form>
-                @endcan
+    @if ($assignments->isEmpty())
+        <x-empty-state title="Belum ada tugas" message="Tugas yang diterbitkan dosen akan tampil di sini.">
+            @can('create', [\App\Models\Assignment::class, $course])
+                <a href="{{ route(auth()->user()->role . '.mata-kuliah.assignments.create', $course) }}" class="inline-flex rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">Tambah Tugas</a>
             @endcan
-        @empty
-            <p class="py-8 text-sm text-slate-500">Belum ada tugas yang dapat ditampilkan.</p>
-        @endforelse
-    </div>
-    <div class="mt-5">{{ $assignments->links() }}</div>
+        </x-empty-state>
+    @else
+        <div class="divide-y divide-slate-200 border-y border-slate-200">
+            @foreach ($assignments as $assignment)
+                @can('view', $assignment)
+                    <div class="flex flex-wrap items-center justify-between gap-3 py-4">
+                        <a href="{{ route(request()->routeIs('dosen.*') ? 'dosen.assignments.show' : (request()->routeIs('mahasiswa.*') ? 'mahasiswa.assignments.show' : 'admin.assignments.show'), $assignment) }}" class="block hover:text-blue-700">
+                            <h2 class="font-semibold text-slate-900">{{ $assignment->title }}</h2>
+                            <p class="mt-1 text-sm text-slate-600">Batas {{ $assignment->due_at->translatedFormat('d M Y H:i') }} · {{ \App\Support\Labels::status($assignment->status) }}</p>
+                        </a>
+                        <div class="flex gap-3">
+                            @can('update', $assignment)
+                                <a href="{{ route(auth()->user()->role . '.assignments.edit', $assignment) }}" class="text-sm font-semibold text-blue-700">Edit</a>
+                            @endcan
+                            @can('delete', $assignment)
+                                <form action="{{ route(auth()->user()->role . '.assignments.destroy', $assignment) }}" method="POST" class="inline">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-sm font-semibold text-red-700">Hapus</button>
+                                </form>
+                            @endcan
+                        </div>
+                    </div>
+                @endcan
+            @endforeach
+        </div>
+        <div class="mt-5">{{ $assignments->links() }}</div>
+    @endif
 </x-layout>

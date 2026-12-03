@@ -37,7 +37,7 @@
                                 <p class="font-semibold text-slate-900">{{ $message }}</p>
                             </div>
                             <p class="mt-1 text-sm text-slate-700">{{ $data['assignment_title'] ?? 'Tugas' }} · {{ $data['course_name'] ?? 'Mata kuliah' }}</p>
-                            <p class="mt-2 text-xs text-slate-500">{{ $notification->created_at->format('d M Y H:i') }}</p>
+                            <p class="mt-2 text-xs text-slate-500">{{ $notification->created_at->translatedFormat('d M Y H:i') }}</p>
                         </div>
                         <div class="flex items-center gap-2">
                             @if (!empty($data['url']))
@@ -53,10 +53,7 @@
                     </div>
                 </article>
             @empty
-                <div class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-                    <p class="font-semibold text-slate-800">Belum ada notifikasi</p>
-                    <p class="mt-1 text-sm text-slate-500">Pemberitahuan tugas dan nilai akan muncul di sini.</p>
-                </div>
+                <x-empty-state title="Belum ada notifikasi" message="Pemberitahuan tugas dan nilai akan muncul di sini." />
             @endforelse
         </div>
 

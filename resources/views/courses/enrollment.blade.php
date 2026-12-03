@@ -35,11 +35,11 @@
                         </span>
                     </label>
                 @empty
-                    <p class="py-8 text-sm text-slate-500">Belum ada akun mahasiswa.</p>
+                    <x-empty-state compact title="Belum ada akun mahasiswa" message="Tambahkan akun mahasiswa terlebih dahulu melalui menu Pengguna." />
                 @endforelse
             </div>
             <div class="mt-5 flex items-center justify-between gap-3">
-                <p class="text-xs text-slate-500">Menyimpan pilihan akan mengganti daftar pendaftaran course ini.</p>
+                <p class="text-xs text-slate-500">Menyimpan pilihan akan mengganti daftar mahasiswa yang terdaftar pada mata kuliah ini.</p>
                 <button type="submit" class="rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white">Simpan pendaftaran</button>
             </div>
         </form>

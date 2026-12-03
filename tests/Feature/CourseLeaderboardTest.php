@@ -50,8 +50,8 @@ class CourseLeaderboardTest extends TestCase
             ->assertSee('Teladan')
             ->assertSee('Konsisten')
             ->assertSee('Perintis')
-            ->assertSee('66.7%')
-            ->assertSee('100.0%');
+            ->assertSee('66,7%')
+            ->assertSee('100,0%');
     }
 
     public function test_only_enrolled_students_and_the_course_lecturer_can_view_the_leaderboard(): void

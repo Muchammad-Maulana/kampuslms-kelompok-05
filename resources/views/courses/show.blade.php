@@ -21,10 +21,10 @@
     @if (session('success'))<div class="mb-6 rounded-lg bg-green-50 p-4 text-sm text-green-700">{{ session('success') }}</div>@endif
     <div class="grid gap-6 md:grid-cols-2">
         <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 class="text-lg font-bold text-slate-900">Informasi Course</h2>
+            <h2 class="text-lg font-bold text-slate-900">Informasi Mata Kuliah</h2>
             <dl class="mt-5 space-y-4 text-sm">
                 <div><dt class="text-slate-500">Dosen Pengampu</dt><dd class="font-semibold text-slate-900">{{ $course->lecturer?->name ?? 'Belum ditentukan' }}</dd></div>
-                <div><dt class="text-slate-500">Status</dt><dd class="font-semibold capitalize text-slate-900">{{ $course->status }}</dd></div>
+                <div><dt class="text-slate-500">Status</dt><dd class="font-semibold text-slate-900">{{ \App\Support\Labels::status($course->status) }}</dd></div>
                 <div><dt class="text-slate-500">Deskripsi</dt><dd class="text-slate-700">{{ $course->description ?: 'Tidak ada deskripsi.' }}</dd></div>
             </dl>
         </div>
@@ -42,10 +42,10 @@
                 @forelse ($course->materials as $material)
                     <a class="block border-b border-slate-100 py-3 last:border-0 hover:text-blue-700" href="{{ route(str_replace('mata-kuliah', 'mata-kuliah.materials', $routePrefix) . '.scoped-show', [$course, $material]) }}">
                         <span class="font-medium">{{ $material->title }}</span>
-                        <span class="ml-2 text-sm text-slate-500">{{ $material->original_name ?: ucfirst($material->type) }}</span>
+                        <span class="ml-2 text-sm text-slate-500">{{ $material->original_name ?: \App\Support\Labels::materialType($material->type) }}</span>
                     </a>
                 @empty
-                    <p class="mt-2 text-sm text-slate-500">Belum ada materi yang diunggah.</p>
+                    <x-empty-state compact title="Belum ada materi" message="Materi yang diunggah dosen akan tampil di sini." />
                 @endforelse
             </div>
             <div class="mt-5">
@@ -53,10 +53,10 @@
                 @forelse ($course->assignments as $assignment)
                     <div class="border-b border-slate-100 py-3 last:border-0">
                         <p class="font-semibold text-slate-900">{{ $assignment->title }}</p>
-                        <p class="text-sm text-slate-500">Batas: {{ $assignment->due_at->format('d M Y H:i') }}</p>
+                        <p class="text-sm text-slate-500">Batas: {{ $assignment->due_at->translatedFormat('d M Y H:i') }}</p>
                     </div>
                 @empty
-                    <p class="mt-2 text-sm text-slate-500">Belum ada tugas.</p>
+                    <x-empty-state compact title="Belum ada tugas" message="Tugas yang diterbitkan dosen akan tampil di sini." />
                 @endforelse
             </div>
         </div>

@@ -10,13 +10,13 @@
             <section class="mb-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
                 <div class="border-b border-slate-200 bg-slate-50 px-5 py-4">
                     <h2 class="font-bold text-slate-900">{{ $assignment->title }}</h2>
-                    <p class="mt-1 text-xs text-slate-500">Nilai maksimal: {{ $assignment->max_score }} · {{ $assignment->status === 'published' ? 'Terbit' : 'Draft' }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Nilai maksimal: {{ $assignment->max_score }} · {{ \App\Support\Labels::status($assignment->status) }}</p>
                 </div>
                 @php($submissionsByUser = $assignment->submissions->keyBy('user_id'))
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-sm">
                         <thead class="text-xs uppercase text-slate-500">
-                            <tr><th class="px-5 py-3">Mahasiswa</th><th class="px-5 py-3">Pengumpulan</th><th class="px-5 py-3">Nilai</th><th class="px-5 py-3">Feedback</th></tr>
+                            <tr><th class="px-5 py-3">Mahasiswa</th><th class="px-5 py-3">Pengumpulan</th><th class="px-5 py-3">Nilai</th><th class="px-5 py-3">Umpan balik</th></tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
                             @forelse ($course->students as $student)
@@ -25,7 +25,7 @@
                                     <td class="px-5 py-3 font-medium text-slate-800">{{ $student->name }}</td>
                                     <td class="px-5 py-3 text-slate-600">
                                         @if ($submission)
-                                            {{ $submission->submitted_at?->format('d M Y H:i') }}{{ $submission->is_late ? ' · Terlambat' : '' }}
+                                            {{ $submission->submitted_at?->translatedFormat('d M Y H:i') }}{{ $submission->is_late ? ' · Terlambat' : '' }}
                                         @else
                                             Belum mengumpulkan
                                         @endif
@@ -41,7 +41,7 @@
                 </div>
             </section>
         @empty
-            <div class="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-slate-500">Belum ada tugas pada mata kuliah ini.</div>
+            <x-empty-state title="Belum ada tugas" message="Nilai akan tampil setelah dosen menerbitkan tugas pada mata kuliah ini." />
         @endforelse
     </div>
 </x-layout>

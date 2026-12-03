@@ -49,8 +49,8 @@
                 <div>
                     <label for="status" class="block text-sm font-semibold text-slate-700">Status</label>
                     <select id="status" name="status" required class="mt-1 w-full rounded-md border border-slate-300 px-3 py-2">
-                        <option value="draft" @selected(old('status', $assignment->status ?? 'draft') === 'draft')>Draft</option>
-                        <option value="published" @selected(old('status', $assignment->status) === 'published')>Published</option>
+                        <option value="draft" @selected(old('status', $assignment->status ?? 'draft') === 'draft')>Draf</option>
+                        <option value="published" @selected(old('status', $assignment->status) === 'published')>Terbit</option>
                     </select>
                     @error('status')<p class="mt-1 text-sm text-red-700">{{ $message }}</p>@enderror
                 </div>
