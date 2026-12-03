@@ -39,6 +39,7 @@ class CourseController extends Controller
             'dosen' => 'dosen.mata-kuliah',
             'mahasiswa' => 'mahasiswa.mata-kuliah',
         };
+
         return view('courses.index', compact('courses', 'routePrefix', 'totalSks'));
     }
 
@@ -79,6 +80,7 @@ class CourseController extends Controller
             'dosen' => 'dosen.mata-kuliah',
             'mahasiswa' => 'mahasiswa.mata-kuliah',
         };
+
         return view('courses.show', compact('course', 'routePrefix'));
     }
 

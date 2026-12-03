@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Course;
-use App\Models\Material;
 use App\Http\Requests\StoreMaterialRequest;
 use App\Http\Requests\UpdateMaterialRequest;
+use App\Models\Course;
+use App\Models\Material;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
@@ -29,7 +29,7 @@ class MaterialController extends Controller
     public function create(Course $course)
     {
         Gate::authorize('create', [Material::class, $course]);
-        $material = new Material();
+        $material = new Material;
 
         return view('materials.form', compact('course', 'material'));
     }
@@ -51,7 +51,7 @@ class MaterialController extends Controller
             'mime_type' => $file?->getMimeType(),
         ]));
 
-        return redirect()->route($request->user()->role . '.materials.show', $material)
+        return redirect()->route($request->user()->role.'.materials.show', $material)
             ->with('success', 'Materi berhasil ditambahkan.');
     }
 
@@ -91,7 +91,7 @@ class MaterialController extends Controller
             Storage::disk('local')->delete($oldPath);
         }
 
-        return redirect()->route($request->user()->role . '.materials.show', $material)
+        return redirect()->route($request->user()->role.'.materials.show', $material)
             ->with('success', 'Materi berhasil diperbarui.');
     }
 
@@ -109,7 +109,7 @@ class MaterialController extends Controller
         $course = $material->course;
         $material->delete();
 
-        return redirect()->route($request->user()->role . '.mata-kuliah.materials.index', $course)
+        return redirect()->route($request->user()->role.'.mata-kuliah.materials.index', $course)
             ->with('success', 'Materi berhasil dihapus.');
     }
 

@@ -9,6 +9,7 @@ use App\Http\Resources\CourseResource;
 use App\Models\Course;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class CourseController extends Controller
 {
@@ -68,7 +69,7 @@ class CourseController extends Controller
         return new CourseResource($course);
     }
 
-    public function destroy(Request $request, Course $course): \Illuminate\Http\Response
+    public function destroy(Request $request, Course $course): Response
     {
         $this->authorize('delete', $course);
         $course->delete();

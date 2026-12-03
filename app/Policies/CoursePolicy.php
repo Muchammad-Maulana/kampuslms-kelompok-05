@@ -21,7 +21,6 @@ class CoursePolicy
                 && $user->courses()->whereKey($course->getKey())->exists());
     }
 
-
     public function create(User $user): bool
     {
         return $user->role === 'admin';

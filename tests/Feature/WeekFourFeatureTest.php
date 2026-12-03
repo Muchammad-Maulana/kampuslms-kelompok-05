@@ -2,8 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\Course;
 use App\Models\Assignment;
+use App\Models\Course;
 use App\Models\Grade;
 use App\Models\Submission;
 use App\Models\User;

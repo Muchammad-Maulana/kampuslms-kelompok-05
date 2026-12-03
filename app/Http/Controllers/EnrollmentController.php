@@ -29,7 +29,7 @@ class EnrollmentController extends Controller
         $course->students()->sync($request->validated()['student_ids'] ?? []);
         DashboardCache::invalidate();
 
-        return redirect()->route($request->user()->role . '.mata-kuliah.show', $course)
+        return redirect()->route($request->user()->role.'.mata-kuliah.show', $course)
             ->with('success', 'Pendaftaran mahasiswa berhasil diperbarui.');
     }
 }

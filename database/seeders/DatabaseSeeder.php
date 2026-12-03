@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
-use App\Models\Course;
 use App\Models\Assignment;
+use App\Models\Course;
 use App\Models\Grade;
 use App\Models\Submission;
 use App\Models\User;
@@ -121,11 +121,11 @@ class DatabaseSeeder extends Seeder
                 return $course->assignments
                     ->where('status', 'published')
                     ->flatMap(function (Assignment $assignment) use ($studentIds) {
-                    return $studentIds->map(fn (int $studentId) => [
-                        'assignment_id' => $assignment->id,
-                        'user_id' => $studentId,
-                    ]);
-                });
+                        return $studentIds->map(fn (int $studentId) => [
+                            'assignment_id' => $assignment->id,
+                            'user_id' => $studentId,
+                        ]);
+                    });
             })
             ->reject(fn (array $pair) => $existingSubmissionKeys->has($pair['assignment_id'].':'.$pair['user_id']))
             ->shuffle()

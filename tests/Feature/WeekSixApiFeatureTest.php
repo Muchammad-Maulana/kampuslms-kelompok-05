@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Assignment;
 use App\Models\Course;
+use App\Models\Material;
 use App\Models\User;
 use Database\Factories\AssignmentFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -353,7 +354,7 @@ class WeekSixApiFeatureTest extends TestCase
         $course = Course::factory()->create(['lecturer_id' => $lecturer->id]);
         $otherCourse = Course::factory()->create(['lecturer_id' => $otherLecturer->id]);
         $course->students()->attach($student);
-        $material = \App\Models\Material::create([
+        $material = Material::create([
             'course_id' => $course->id,
             'uploaded_by' => $lecturer->id,
             'title' => 'Materi API',

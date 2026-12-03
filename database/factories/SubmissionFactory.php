@@ -2,8 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\Submission;
 use App\Models\Assignment;
+use App\Models\Submission;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Carbon;
 
