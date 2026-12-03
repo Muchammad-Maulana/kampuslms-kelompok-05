@@ -105,3 +105,51 @@ dan integrasi yang tinggi pada daftar tersebut. Angka ini berbeda dari kolom
 commit di atas: GitHub Actions mencatat actor/pusher, event PR dapat berulang,
 dan keduanya tidak membuktikan author setiap perubahan. [Lihat workflow
 Laravel CI](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/actions).
+
+#### Riwayat commit yang tercatat atas author Maulana
+
+Berikut seluruh 13 commit yang ditemukan dengan alias author Git Maulana pada
+ref yang tersedia. Daftar ini mencakup commit merge; merge menunjukkan
+integrasi perubahan, bukan berarti seluruh perubahan di dalamnya ditulis oleh
+Maulana.
+
+**`Muchammad Maulana <10241043@student.itk.ac.id>` / `Muchammad-Maulana <10241043@student.itk.ac.id>`**
+
+- [f81d17e](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f81d17e) — Merge pull request #12 from Azroef/ci-milestone-m1
+- [ac8082a](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/ac8082a) — Merge pull request #11 from Azroef/ci-milestone-m1
+- [2ed8678](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/2ed8678) — Merge pull request #10 from Azroef/ci-milestone-m1
+- [6e7bacd](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/6e7bacd) — Merge pull request #9 from Azroef/ci-milestone-m1
+- [05dfafa](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/05dfafa) — Merge pull request #8 from Azroef/ci-milestone-m1
+- [e03baee](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/e03baee) — Merge pull request #7 from Azroef/ci-milestone-m1
+- [a652b20](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/a652b20) — Merge pull request #6 from Azroef/Daffa
+- [a478637](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/a478637) — Resolve merge conflict - keep minggu-01 folder structure
+- [2394298](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/2394298) — Reorganisasi struktur docs/ - Buat folder minggu-01 sampai minggu-04
+- [29e86db](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/29e86db) — Update project structure dan menambahkan komponen/view baru
+- [178a990](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/178a990) — Merge branch main
+- [c5b2582](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/c5b2582) — Tugas minggu 1 - Muchammad Maulana
+
+**`Muchammad Maulana <maulana@example.com>`**
+
+- [6b65e29](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/6b65e29) — Refactor: Fix duplikat routes dan standardize parameter naming
+
+#### Commit yang dipush oleh Maulana menurut GitHub Actions
+
+Hash berikut muncul pada entri Actions yang menunjukkan Muchammad Maulana
+sebagai pusher. Metadata author Git-nya sebagian besar adalah `Kelompok 5`,
+jadi daftar ini mencatat aktivitas push/integrasi, bukan klaim bahwa Maulana
+menulis sendiri seluruh perubahan.
+
+- [21d8237](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/21d8237) — fix: make Week 7 authz demo self-cleaning
+- [f9d26d6](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f9d26d6) — feat: complete week 7 material and assignment build
+- [05dfafa](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/05dfafa) — Merge pull request #8 from Azroef/ci-milestone-m1
+- [ffb1347](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/ffb1347) — docs: add week 6 read break fix guide
+- [d650dd4](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/d650dd4) — feat: complete week 6 REST API
+- [e03baee](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/e03baee) — Merge pull request #7 from Azroef/ci-milestone-m1
+- [0985a41](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/0985a41) — merge: integrate main with week 5 build
+- [fbb19d2](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/fbb19d2) — feat: complete week 5 role dashboards
+- [f83da4a](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f83da4a) — docs: add week 5 build notes
+- [3c73257](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/3c73257) — feat: complete week 5 role-based access
+- [29f62b7](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/29f62b7) — feat: align week 4 build with project contract
+- [cc05abe](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/cc05abe) — feat: complete week 3 CRUD features
+- [f330288](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f330288) — docs: add week 3 break fix notes
+- [e92de3b](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/e92de3b) — ci: add Laravel CI for milestone m1
