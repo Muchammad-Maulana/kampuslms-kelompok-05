@@ -81,33 +81,17 @@ Tanpa worker, notifikasi tugas baru dan nilai yang sudah diberikan tetap mengant
 
 Lonceng notifikasi memperbarui jumlah yang belum dibaca setiap 30 detik. Halaman `/notifications` menampilkan notifikasi milik akun yang sedang masuk dan menyediakan aksi tandai dibaca. Rekap nilai tersedia di halaman detail course dosen dan menu **Rekap Nilai** mahasiswa.
 
-## Kontribusi yang dapat ditelusuri di riwayat Git
+## Anggota dan Kontribusi
 
-Tabel ini berisi **contoh commit yang bisa diperiksa**, bukan pembagian eksklusif
-seluruh fitur atau ukuran usaha per anggota. Beberapa perubahan lanjutan
-digabungkan atau dicatat atas author bersama `Kelompok 5`.
+Jumlah commit dihitung dari `git shortlog -sne --all` dengan menggabungkan
+identitas alias yang cocok dengan anggota. Commit dengan author bersama
+`Kelompok 5` tidak dialokasikan ke individu. Angka ini hanya indikator
+aktivitas, bukan ukuran mutu kontribusi; jumlah dapat berubah saat riwayat Git
+bertambah.
 
-| Anggota | Identitas author yang terlihat di Git | Contoh bukti commit |
-|---|---|---|
-| [Muchammad Maulana (10241043)](https://github.com/Muchammad-Maulana) | `Muchammad-Maulana <10241043@student.itk.ac.id>`, `Muchammad Maulana <10241043@student.itk.ac.id>`, dan `Muchammad Maulana <maulana@example.com>` | [29e86db — struktur project dan komponen/view](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/29e86db), [2394298 — struktur folder dokumentasi](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/2394298) |
-| [Linggar Pramudia (10241039)](https://github.com/Ling9ar) | `Ling9ar <linggar.pramudya001@gmail.com>`, `Linggar Pramudya <linggar.pramudya001@gmail.com>`, dan `Linggar Pramudya <linggar@example.com>` | [52bf811 — factory dan seeder](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/52bf811), [5f1d84b — akun demo untuk login](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/5f1d84b), [9c172b1 — throttle dan validasi login](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/9c172b1) |
-| [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | `hanyouji-san <melodivarosa@gmail.com>` | [9fe49a9 — CRUD mata kuliah](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/9fe49a9), [ecc6b44 — route materi dan tugas](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/ecc6b44) |
-| [Muhammad Daffa Naufarrel Putranada (10241045)](https://github.com/Azroef) | Email `daffanaufarrel@gmail.com` muncul dengan nama author `unknown`, `Muhammad Daffa Naufarrel P`, `Muhammad-Daffa-Naufarrel-P`, dan `Azroef`; nama `unknown` sendiri bukan identitas yang terverifikasi | [989dbd5 — CRUD pengguna](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/989dbd5), [f1ded0d — route model binding](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f1ded0d), [730a2f0 — Policy dan query scope](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/730a2f0) |
-
-### Cara membaca bukti author
-
-Jalankan dari root repository:
-
-```powershell
-git shortlog -sne --all
-git log --all --format="%h %an <%ae> %s" -- app/Http/Controllers/CourseController.php
-git show -s --format="%h %an <%ae> %s" 9fe49a9
-```
-
-`git shortlog` mengelompokkan berdasarkan pasangan **nama author + email**.
-Karena itu satu orang dapat muncul pada beberapa baris alias. `Kelompok 5`
-adalah author bersama dan commit-commitnya tidak boleh dibagi rata atau
-diatribusikan ke anggota tertentu tanpa bukti tambahan. Contoh commit di tabel
-menunjukkan jejak yang dapat ditelusuri, tetapi tidak membuktikan bahwa anggota
-tersebut menulis seluruh versi file saat ini. Untuk mengklaim kepemilikan fitur
-secara spesifik, cocokkan commit/PR dengan diff dan konfirmasi anggota terkait.
+| Anggota | Peran utama | Commit tercatat |
+|---|---|---:|
+| [Linggar Pramudia (10241039)](https://github.com/Ling9ar) | Factory/seeder, UI course, throttle login, validasi, konfirmasi hapus | 28 |
+| [Muhammad Daffa Naufarrel Putranada (10241045)](https://github.com/Azroef) | CRUD pengguna/mata kuliah, autentikasi, policy, authorization, halaman 403 | 25 |
+| [Muchammad Maulana (10241043)](https://github.com/Muchammad-Maulana) | Papan peringkat, lencana, notifikasi queue, rekap nilai | 13 |
+| [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | Route dan CRUD mata kuliah | 11 |

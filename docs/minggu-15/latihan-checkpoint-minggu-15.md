@@ -369,14 +369,14 @@ bersama.
 [CoursePolicy.php](../../app/Policies/CoursePolicy.php) ·
 [pemetaan alias di learn.md](../learn.md)
 
-## 5. Jelaskan hubungan tabel kontribusi README dengan `git shortlog`
+## 5. Cocokkan jumlah commit pada README dengan `git shortlog`
 
 ### Jawaban dan status
 
-README sekarang memuat contoh commit yang dapat ditelusuri per anggota dan
-identitas author yang terlihat di Git. README **tidak** mengklaim bahwa jumlah
-commit adalah jumlah kontribusi seseorang, karena banyak commit memakai author
-bersama `Kelompok 5` dan sebagian anggota memiliki alias.
+README merangkum peran utama anggota dan jumlah commit yang tercatat. Jumlah
+anggota menggabungkan alias nama/email yang cocok; commit dengan author bersama
+`Kelompok 5` tidak dibagikan ke anggota. Angka tersebut menunjukkan aktivitas
+Git, bukan mutu atau porsi kerja.
 
 Lakukan pemeriksaan dari **root repository yang sama** dengan README:
 
@@ -384,23 +384,20 @@ Lakukan pemeriksaan dari **root repository yang sama** dengan README:
 git shortlog -sne --all
 ```
 
-`git shortlog` menampilkan jumlah lalu nama dan email author Git. Cocokkan
-identitas yang tertulis pada kolom README dengan baris shortlog. Contoh yang
-perlu dikenali:
+`git shortlog` menampilkan jumlah lalu pasangan nama dan email author Git.
+Satu anggota dapat muncul pada beberapa baris alias. Pada riwayat yang dipakai
+untuk tabel, jumlahnya dijumlahkan seperti ini:
 
 ```text
-Muchammad-Maulana <10241043@student.itk.ac.id>
-Ling9ar <linggar.pramudya001@gmail.com>
-hanyouji-san <melodivarosa@gmail.com>
-unknown <daffanaufarrel@gmail.com>
-Kelompok 5 <kelompok5@example.com>
+Linggar:   14 + 9 + 5 = 28
+Daffa:     18 + 5 + 1 + 1 = 25
+Muchammad:  7 + 5 + 1 = 13
+Melodiva:  11 = 11
 ```
 
-Beberapa identitas di shortlog muncul pada lebih dari satu baris karena nama
-atau email author berbeda. Tabel README mengelompokkan alias berdasarkan bukti
-commit yang bisa ditunjukkan. Contohnya, `9fe49a9` harus keluar dengan judul
-`CRUD mata kuliah` dan author `hanyouji-san <melodivarosa@gmail.com>`. Periksa
-commit tertentu dengan:
+Angka di atas menjumlahkan baris alias yang terlihat pada shortlog; cocokkan
+hasil aktual di repository Anda, karena jumlah dapat berubah ketika ref/commit
+bertambah. Misalnya, periksa author dan judul commit tertentu dengan:
 
 ```powershell
 git show -s --format="%h %an <%ae> %s" 9fe49a9
@@ -409,39 +406,38 @@ git show -s --format="%h %an <%ae> %s" 730a2f0
 git show -s --format="%h %an <%ae> %s" 29e86db
 ```
 
-Hasil perintah itu memberi bukti langsung hash, nama author, email, dan judul
-commit yang dirujuk oleh tabel README.
+Hasil perintah memberi bukti langsung hash, nama author, email, dan judul
+commit. Untuk memeriksa dasar peran utama, lihat riwayat perubahan file atau
+diff commit; jumlah commit saja tidak membuktikan siapa yang mengerjakan semua
+versi fitur.
 
 ### Yang dibuktikan dan yang tidak
 
-- Commit contoh dan `git show` membuktikan author yang tercatat untuk commit
-  tersebut.
-- `git shortlog` membuktikan jumlah commit per **identitas Git yang persis**,
-  bukan siapa yang menulis setiap baris kode atau seberapa besar kontribusinya.
-- Author `Kelompok 5` tidak dapat dialokasikan ke salah satu anggota tanpa
-  bukti tambahan. Nama author `unknown` juga tidak cukup untuk mengidentifikasi
-  seseorang; email dan catatan repository hanya memberi petunjuk yang perlu
-  dikonfirmasi.
+- `git shortlog` membuktikan jumlah commit per **identitas Git yang persis**;
+  angka pada README adalah penjumlahan alias yang dipetakan ke anggota.
+- Commit author bersama `Kelompok 5` tidak boleh dialokasikan ke anggota
+  tertentu tanpa bukti tambahan.
+- Jumlah commit tidak membuktikan mutu, porsi kerja, atau kepemilikan seluruh
+  baris kode suatu fitur.
 
 Jika dosen bertanya apakah tabel kontribusi membuktikan pembagian kerja setiap
-anggota, jawab: **belum sepenuhnya**. Tampilkan tabel kontribusi di README, lalu
-cocokkan identitas author yang tertulis dengan output `git shortlog`. Untuk
-membuktikan satu contoh commit, jalankan `git show` pada hash tersebut.
-Terangkan keterbatasan author bersama dan alias; gunakan PR, catatan tugas,
-atau konfirmasi anggota untuk membuktikan atribusi spesifik. README menyajikan
-contoh kontribusi yang memiliki jejak, bukan pembagian total semua commit.
+anggota secara lengkap, jawab: **belum**. Tampilkan tabel README, jalankan
+`git shortlog`, lalu tunjukkan cara angka alias dijumlahkan. Tegaskan bahwa
+commit bersama tidak dibagi rata dan jumlah bukan ukuran mutu. Jika diminta
+membuktikan peran spesifik, buka commit/diff terkait dan gunakan PR, catatan
+tugas, atau konfirmasi anggota sebagai bukti tambahan.
 
 ### Urutan demonstrasi di layar
 
 1. Tampilkan root repository dan README.
 2. Buka PowerShell pada folder yang sama dan jalankan perintah `git shortlog`.
-3. Tampilkan tabel **Kontribusi yang dapat ditelusuri di riwayat Git**.
-4. Jalankan `git show` untuk salah satu hash di README dan cocokkan nama/email
-   author serta judul commit.
-5. Tunjukkan catatan bahwa commit `Kelompok 5` dan alias tidak dapat dibagi
-   begitu saja; jangan mengklaim hitungan commit sebagai ukuran kontribusi.
+3. Tampilkan tabel **Anggota dan Kontribusi** di README.
+4. Cocokkan baris alias pada `git shortlog` dan tunjukkan penjumlahan untuk
+   satu anggota.
+5. Jelaskan bahwa commit `Kelompok 5` tidak dialokasikan dan jumlah commit
+   bukan ukuran mutu atau bukti kepemilikan seluruh fitur.
 
-**Bukti klik:** [README dan contoh kontribusi](../../README.md) ·
+**Bukti klik:** [README dan tabel kontribusi](../../README.md) ·
 [dokumentasi `git shortlog`](https://git-scm.com/docs/git-shortlog)
 
 ## 6. Seluruh test hijau? Tunjukkan keluaran CI terakhir
