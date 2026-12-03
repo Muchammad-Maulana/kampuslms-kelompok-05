@@ -376,7 +376,9 @@ bersama.
 README merangkum peran utama anggota dan jumlah commit yang tercatat. Jumlah
 anggota menggabungkan alias nama/email yang cocok; commit dengan author bersama
 `Kelompok 5` tidak dibagikan ke anggota. Angka tersebut menunjukkan aktivitas
-Git, bukan mutu atau porsi kerja.
+author Git, bukan mutu atau porsi kerja. Aktivitas push/integrasi dapat terlihat
+berbeda di GitHub Actions karena label `pushed by` menunjukkan actor yang
+mendorong perubahan, bukan selalu author commit.
 
 Lakukan pemeriksaan dari **root repository yang sama** dengan README:
 
@@ -411,21 +413,35 @@ commit. Untuk memeriksa dasar peran utama, lihat riwayat perubahan file atau
 diff commit; jumlah commit saja tidak membuktikan siapa yang mengerjakan semua
 versi fitur.
 
+### Memeriksa aktivitas push dan integrasi
+
+Buka [riwayat GitHub Actions](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/actions)
+dan lihat potongan `Laravel CI` run #1–#24 yang menjadi bukti pada README.
+Dalam 24 entri tersebut, Muchammad Maulana tercatat sebagai actor pada 18:
+14 entri commit push dan 4 event PR (`opened` atau `synchronize`). Ini
+mendukung bahwa aktivitas push/integrasinya paling sering pada potongan yang
+diperiksa. Jangan menjumlahkan 18 event itu sebagai 18 commit unik: event PR
+bukan commit, dan satu commit dapat memicu lebih dari satu run.
+
 ### Yang dibuktikan dan yang tidak
 
 - `git shortlog` membuktikan jumlah commit per **identitas Git yang persis**;
   angka pada README adalah penjumlahan alias yang dipetakan ke anggota.
+- Daftar GitHub Actions menunjukkan actor/pusher untuk run yang terlihat;
+  angka tersebut adalah aktivitas push/integrasi, bukan jumlah commit authored.
 - Commit author bersama `Kelompok 5` tidak boleh dialokasikan ke anggota
   tertentu tanpa bukti tambahan.
 - Jumlah commit tidak membuktikan mutu, porsi kerja, atau kepemilikan seluruh
   baris kode suatu fitur.
 
 Jika dosen bertanya apakah tabel kontribusi membuktikan pembagian kerja setiap
-anggota secara lengkap, jawab: **belum**. Tampilkan tabel README, jalankan
-`git shortlog`, lalu tunjukkan cara angka alias dijumlahkan. Tegaskan bahwa
-commit bersama tidak dibagi rata dan jumlah bukan ukuran mutu. Jika diminta
-membuktikan peran spesifik, buka commit/diff terkait dan gunakan PR, catatan
-tugas, atau konfirmasi anggota sebagai bukti tambahan.
+anggota secara lengkap, jawab: **belum**. Bedakan dua bukti: `git shortlog`
+menunjukkan author commit, sedangkan Actions menunjukkan siapa yang melakukan
+push atau memicu event PR. Pada potongan Actions yang diperiksa, Maulana paling
+sering muncul sebagai actor; itu mendukung aktivitas integrasinya, tetapi tidak
+mengubah hitungan author commit. Commit bersama tidak dibagi rata. Jika diminta
+membuktikan peran fitur, buka commit/diff terkait dan gunakan PR, catatan tugas,
+atau konfirmasi anggota sebagai bukti tambahan.
 
 ### Urutan demonstrasi di layar
 
@@ -434,8 +450,11 @@ tugas, atau konfirmasi anggota sebagai bukti tambahan.
 3. Tampilkan tabel **Anggota dan Kontribusi** di README.
 4. Cocokkan baris alias pada `git shortlog` dan tunjukkan penjumlahan untuk
    satu anggota.
-5. Jelaskan bahwa commit `Kelompok 5` tidak dialokasikan dan jumlah commit
-   bukan ukuran mutu atau bukti kepemilikan seluruh fitur.
+5. Buka riwayat [GitHub Actions](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/actions)
+   dan tunjukkan aktivitas push/PR Muchammad Maulana pada potongan run yang
+   dicatat di README.
+6. Tegaskan bahwa `shortlog` dan Actions mengukur hal berbeda, commit
+   `Kelompok 5` tidak dialokasikan, dan jumlah commit bukan ukuran mutu.
 
 **Bukti klik:** [README dan tabel kontribusi](../../README.md) ·
 [dokumentasi `git shortlog`](https://git-scm.com/docs/git-shortlog)

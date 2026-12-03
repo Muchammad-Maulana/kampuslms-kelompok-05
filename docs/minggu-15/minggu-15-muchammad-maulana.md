@@ -96,6 +96,12 @@ tersebut hanya indikator aktivitas, bukan ukuran mutu atau porsi kontribusi;
 peran fitur tetap perlu dicocokkan dengan riwayat commit/diff dan dikonfirmasi
 jika atribusinya tidak jelas.
 
+Aktivitas integrasi dicatat terpisah dari author commit. Pada potongan 24 entri
+`Laravel CI` yang ditinjau, akun Muchammad Maulana muncul sebagai actor pada
+18 entri (14 entri commit push dan 4 event PR). Ini menunjukkan aktivitas
+push/integrasi yang tinggi pada potongan tersebut, tetapi bukan 18 commit unik:
+event PR bukan commit dan satu perubahan dapat memicu lebih dari satu run.
+
 ## Catatan kualitas dan batas bukti
 
 - Test otomatis yang lulus membuktikan kasus yang assertion-nya diperiksa;

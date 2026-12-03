@@ -95,3 +95,13 @@ bertambah.
 | [Muhammad Daffa Naufarrel Putranada (10241045)](https://github.com/Azroef) | CRUD pengguna/mata kuliah, autentikasi, policy, authorization, halaman 403 | 25 |
 | [Muchammad Maulana (10241043)](https://github.com/Muchammad-Maulana) | Papan peringkat, lencana, notifikasi queue, rekap nilai | 13 |
 | [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | Route dan CRUD mata kuliah | 11 |
+
+### Aktivitas push dan integrasi
+
+Pada potongan daftar **Laravel CI** yang ditinjau (24 entri yang dibagikan),
+akun Muchammad Maulana tercatat sebagai actor pada 18 entri: 14 entri commit
+push dan 4 event PR (`opened`/`synchronize`). Ini menunjukkan aktivitas push
+dan integrasi yang tinggi pada daftar tersebut. Angka ini berbeda dari kolom
+commit di atas: GitHub Actions mencatat actor/pusher, event PR dapat berulang,
+dan keduanya tidak membuktikan author setiap perubahan. [Lihat workflow
+Laravel CI](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/actions).
