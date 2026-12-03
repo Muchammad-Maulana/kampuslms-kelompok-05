@@ -21,17 +21,17 @@ Catat jumlah query, waktu, dan memori dari halaman yang sama setelah cache aplik
 
 ## Tabel pengukuran
 
-Angka di bawah adalah format pencatatan hasil Debugbar lokal. Isi kolom **Sebelum** saat eksperimen dengan eager loading/cache dimatikan, kemudian isi **Sesudah** dari implementasi branch ini. Angka dapat berbeda berdasarkan mesin, database, dan ukuran data.
+Angka di bawah **belum diukur** pada mesin pengembang saat dokumen ini diperbarui. Jalankan Debugbar atau query listener pada database berisi data seed sebelum mengisi nilai apa pun; jangan mengganti placeholder dengan perkiraan. Angka dapat berbeda berdasarkan mesin, database, dan ukuran data.
 
 | Halaman | Sebelum: query | Sebelum: waktu | Sebelum: memori | Sesudah: query | Sesudah: waktu | Sesudah: memori | Perubahan utama |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Daftar mata kuliah | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | `with('lecturer')`, pagination |
-| Detail mata kuliah | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | eager loading materials/assignments |
-| Daftar tugas | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | `with('creator')`, pagination |
-| Daftar pengumpulan dosen | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | `with(['user', 'grade'])` |
-| **Rekap nilai** | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | `with(['submissions.user', 'submissions.grade'])` |
-| Dashboard mahasiswa | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | cache statistik 10 menit |
-| Dashboard dosen | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | isi hasil ukur | cache statistik 10 menit |
+| Daftar mata kuliah | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | `with('lecturer')`, pagination |
+| Detail mata kuliah | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | eager loading materials/assignments |
+| Daftar tugas | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | `with('creator')`, pagination |
+| Daftar pengumpulan dosen | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | `with(['user', 'grade'])` |
+| **Rekap nilai** | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | `with(['submissions.user', 'submissions.grade'])` |
+| Dashboard mahasiswa | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | cache statistik 10 menit |
+| Dashboard dosen | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | belum diukur | cache statistik 10 menit |
 
 Target checkpoint adalah rekap nilai berada di bawah 15 query. Angka tersebut harus dibuktikan melalui Debugbar atau query listener, bukan ditulis sebagai klaim tanpa pengukuran.
 

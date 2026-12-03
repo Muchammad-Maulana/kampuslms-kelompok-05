@@ -6,7 +6,7 @@ Seluruh endpoint memakai JSON. Sertakan `Accept: application/json`. Endpoint yan
 
 ## Kontrak V1
 
-Kontrak proyek menetapkan path di bawah `/api/v1`, field resource whitelist, pagination Laravel (`data`, `links`, `meta`), dan status HTTP pada tabel di bawah. Single-resource response memakai `{ "data": ... }`; login memakai `{ "token": ..., "user": ... }`; delete sukses tidak memiliki body (`204`). Jalur frontend minggu 7–16 ditetapkan **Blade + Livewire**.
+Kontrak proyek menetapkan path di bawah `/api/v1`, field resource whitelist, pagination Laravel (`data`, `links`, `meta`), dan status HTTP pada tabel di bawah. Single-resource response memakai `{ "data": ... }`; login memakai `{ "token": ..., "user": ... }`; delete sukses tidak memiliki body (`204`). Frontend aplikasi menggunakan **Blade + Tailwind CSS + Vite**, bukan Livewire.
 
 ## Autentikasi
 
@@ -102,7 +102,7 @@ Field wajib: `title`, `instructions`, dan `due_at`. `max_score`, `allow_late`, d
 
 `DELETE /assignments/{assignment}` — admin atau dosen pengampu. Mengembalikan `204 No Content`. Path nested juga tersedia.
 
-Pengumpulan tugas, penilaian, dan notifikasi belum diimplementasikan pada milestone ini; alur akademik penuh dijadwalkan untuk M3.
+Pengumpulan tugas, penilaian, dan notifikasi diimplementasikan melalui route Web (bukan API v1). Mahasiswa mengunggah/mengganti berkas melalui route submission, dosen pengampu menilai melalui route grade, dan notifikasi tugas/nilai diproses melalui queue database. Lihat [keamanan.md](keamanan.md) baris 13–14 untuk kontrol otorisasinya.
 
 ## Status response
 

@@ -42,8 +42,9 @@ terdaftar: `admin`, `dosen`, atau `mahasiswa`.
 - Setiap baris tabel di atas dipetakan ke feature test yang berjalan dengan
   `RefreshDatabase`, factory, dan assertion status HTTP/database. Jalankan
   `php artisan test` untuk memverifikasi seluruh suite.
-- CI pada `.github/workflows/ci.yml` menjalankan `php artisan test` setelah
-  menyiapkan `.env`, dependency Composer, Node 22, aset Vite, dan migrasi.
+- CI pada `.github/workflows/ci.yml` menjalankan Pint (`vendor/bin/pint --test`)
+  dan `php artisan test` setelah menyiapkan `.env`, dependency Composer, Node 22,
+  aset Vite, dan migrasi.
 
 ## Menjalankan pengujian otorisasi
 

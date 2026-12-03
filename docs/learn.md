@@ -209,13 +209,10 @@ yang benar-benar terjadi dan jangan menyebut pengujian berhasil.
 - **Baris 9 (tugas):** gunakan tugas di course dosen lain atau tugas draft untuk
   mahasiswa. Tunjukkan `AssignmentPolicy` dan test terkait pada
   `WeekFiveFeatureTest.php`.
-- **Baris 13–14 (submission/grade):** ada ketidaksesuaian pada `keamanan.md`.
-  Dokumentasi tabel mengatakan route/controller submission dan grade belum
-  aktif, tetapi repository sekarang memiliki route web upload/update/penilaian.
-  Jangan mengulang klaim tabel itu tanpa memeriksa source. Katakan dengan jujur
-  bahwa dokumentasinya belum diperbarui, lalu buka route, controller, dan
-  `SubmissionPolicy`; status pengamanan yang diuji harus mengikuti endpoint
-  aktual, bukan kalimat lama di tabel.
+- **Baris 13–14 (submission/grade):** tabel `keamanan.md` sudah memuat route web
+  upload/update/penilaian. Tunjukkan route di `routes/web.php`,
+  `SubmissionController`, dan `SubmissionPolicy`. Untuk mutasi, gunakan test
+  terisolasi, bukan mengubah submission atau nilai pada database demo.
 
 **Jangan lakukan:** menghapus Policy/middleware saat demo, mengubah database
 produksi/demo, menghapus course/enrollment, mengunggah file sembarang, atau
@@ -253,7 +250,7 @@ Jangan gunakan `migrate:fresh` saat demo.
 | 10 | **Test saja untuk POST.** Mahasiswa bertoken mencoba POST tugas pada course aktif yang diikutinya (buat data di test), atau dosen mencoba membuat tugas pada course dosen lain lewat web. | 403; tidak ada assignment baru. Tunjukkan `AssignmentPolicy::create` dan server mengisi `created_by` dari user login, bukan dari input klien. Jangan POST langsung ke database demo. | `WeekSixApiFeatureTest::test_student_cannot_create_assignment`; `WeekSevenCrudFeatureTest::test_lecturer_cannot_create_or_modify_assignments_in_another_course`. |
 | 11 | **Test saja untuk mutasi.** Sebagai mahasiswa, PATCH assignment API; untuk DELETE jangan gunakan record penting/demo. | PATCH/DELETE harus 403 dan assignment tetap ada. Tunjukkan Policy ownership dan pemeriksaan pasangan course/assignment. | `WeekSixApiFeatureTest::test_student_cannot_update_or_delete_assignment`; test dosen lintas course ada di `WeekSevenCrudFeatureTest::test_lecturer_cannot_create_or_modify_assignments_in_another_course`. |
 | 12 | Login bukan admin lalu buka `/admin/users/{id}`; variasikan ID user lain. Untuk mencoba update role, jangan kirim request langsung ke data demo. | Semua route `/admin/users` harus ditolak middleware `role:admin`, apa pun ID yang dipilih. Tunjukkan grup route admin. Jelaskan bahwa admin memang berwenang mengelola user; pembatas yang diuji di sini adalah aktor non-admin. | `WeekFiveFeatureTest::test_user_without_admin_role_receives_a_safe_forbidden_page`; `WeekSevenCrudFeatureTest::test_student_cannot_change_a_users_role_through_admin_update_route`. |
-| 13 | **Dokumentasi tabel ini stale untuk web.** Tidak ada endpoint GET `/submissions/{id}` khusus; ada POST/PUT submission mahasiswa di bawah course-assignment. Untuk akses submission milik mahasiswa lain, jangan PUT saat demo—gunakan test policy. | Pemilik submission saja yang boleh melihat/memperbarui; dosen pengampu dapat melihat sesuai Policy. Tunjukkan `SubmissionPolicy`, pemeriksaan bahwa course-assignment-submission cocok di controller, lalu jelaskan bahwa tabel `keamanan.md` masih mengatakan “belum ada route/controller” dan harus diperbarui. Tidak ada API submission. | `ModelPoliciesTest::test_course_material_assignment_submission_and_grade_policies_enforce_ownership`; `SubmissionUploadFeatureTest` menguji upload dan penilaian dasar, bukan semua bentuk serangan IDOR submission. |
+| 13 | Tidak ada endpoint GET `/submissions/{id}` khusus; ada POST/PUT submission mahasiswa di bawah course-assignment. Untuk akses submission milik mahasiswa lain, jangan PUT saat demo—gunakan test policy. | Pemilik submission saja yang boleh melihat/memperbarui; dosen pengampu dapat melihat sesuai Policy. Tunjukkan `SubmissionPolicy`, pemeriksaan bahwa course-assignment-submission cocok di controller, dan route download yang memanggil Policy. Tidak ada API submission. | `ModelPoliciesTest::test_course_material_assignment_submission_and_grade_policies_enforce_ownership`; `WeekNineFileHandlingTest::test_only_submission_owner_course_lecturer_and_admin_can_download_submission`; `SubmissionUploadFeatureTest` menguji upload dan penilaian dasar. |
 | 14 | **Test saja untuk POST penilaian.** Mahasiswa mencoba URL POST penilaian dosen untuk submission; jangan kirim nilai ke database demo. | Middleware role dosen menolak mahasiswa (403); dosen yang bukan pengampu juga tidak boleh menilai. Tunjukkan route dosen, `SubmissionController::grade()` yang memanggil Policy, dan relasi submission-assignment-course. Tidak ada API grade. | `WeekSevenAccessFeatureTest::test_admin_can_view_grade_but_only_course_lecturer_can_change_it` menguji keputusan Policy; periksa juga `ModelPoliciesTest` untuk kepemilikan grade. Keduanya bukan uji HTTP mahasiswa pada route grade. |
 | 15 | Login sebagai dosen B, buka GET halaman enrollment course milik dosen A. Jangan PUT daftar mahasiswa pada database demo. | 403. Tunjukkan `CoursePolicy::manageEnrollment` yang membandingkan `lecturer_id` dengan ID dosen aktif; validasi enrollment membatasi pilihan ke mahasiswa dan ID unik. | `CourseEnrollmentFeatureTest::test_course_lecturer_can_manage_enrollment_but_other_roles_cannot`, `test_enrollment_rejects_non_students_and_duplicate_ids`; `WeekSevenAccessFeatureTest::test_only_admin_and_the_course_lecturer_can_manage_enrollment`. |
 
@@ -580,10 +577,8 @@ database yang dipakai demo.
 
 ##### 13. Submission milik mahasiswa lain — berhati-hati, tidak ada GET detail
 
-1. Pertama, jelaskan bahwa `keamanan.md` sudah stale: repository memiliki
-   route web POST/PUT submission, jadi klaim “belum ada route/controller” tidak
-   benar lagi. Saat ini tidak ditemukan API submission atau endpoint GET
-   submission individual.
+1. Jelaskan bahwa repository memiliki route web POST/PUT submission. Saat ini
+   tidak ditemukan API submission atau endpoint GET submission individual.
 2. Jangan membuat POST upload atau PUT pada submission mahasiswa lain di demo;
    update berpotensi mengubah/menghapus file.
 3. Buka `routes/web.php` untuk route
@@ -648,9 +643,10 @@ Untuk baris mana pun, tutup dengan format ini:
 > mengklaim aman; saya akan jelaskan temuan dan dampaknya.”
 
 Jangan mengatakan “aman karena tombolnya tidak ada”. Bukti yang dicari adalah
-request yang benar-benar ditolak oleh server dan penjelasan kontrolnya. Jika
-penguji memilih baris 13 atau 14, akui dengan terbuka bahwa tabel keamanan dan
-cakupan test belum sepenuhnya sinkron dengan route web aktual.
+request yang benar-benar ditolak oleh server dan penjelasan kontrolnya. Untuk
+baris 13 atau 14, tunjukkan route web, `SubmissionController`, dan
+`SubmissionPolicy`/`GradePolicy`; sebutkan juga batas cakupan test bila tidak
+ada test HTTP untuk bentuk serangan tertentu.
 
 ## Bank pertanyaan interview — contoh jawaban dan kode
 
