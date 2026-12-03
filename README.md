@@ -101,12 +101,15 @@ Snapshot identitas author persis seperti yang dikeluarkan Git:
 git shortlog -sne --all
 ```
 
-Snapshot berikut diambil pada 25 November 2026 dari branch
-`ci-milestone-m1`. Perbarui tabel sesudah ada commit baru.
+Snapshot berikut diambil pada 2 Desember 2026 saat branch `ci-milestone-m1`
+berada di commit `c897f7b`, dengan `git shortlog -sne --all`. Snapshot ini
+adalah jumlah commit per identitas author Git pada saat pencatatan, bukan
+jumlah kontribusi personal; commit/ref yang dibuat sesudahnya akan mengubah
+hasil command saat dijalankan kembali.
 
 | Jumlah | Identitas author Git |
 |---:|---|
-| 261 | `Kelompok 5 <kelompok5@example.com>` |
+| 276 | `Kelompok 5 <kelompok5@example.com>` |
 | 18 | `unknown <daffanaufarrel@gmail.com>` |
 | 14 | `Ling9ar <linggar.pramudya001@gmail.com>` |
 | 11 | `hanyouji-san <melodivarosa@gmail.com>` |
@@ -124,4 +127,4 @@ atau bukti pembagian tugas. Banyak commit memakai author bersama `Kelompok 5`;
 beberapa orang juga memiliki lebih dari satu nama/email. Karena itu tabel roster
 di atas tidak dapat dipasangkan satu-ke-satu dengan shortlog tanpa bukti
 tambahan seperti pull request, catatan tugas, atau konfirmasi anggota. Perbarui
-snapshot setelah ada commit baru.
+snapshot setelah ada commit atau ref baru sebelum menjadikannya bukti terkini.

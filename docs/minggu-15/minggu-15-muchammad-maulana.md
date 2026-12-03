@@ -81,18 +81,16 @@ direka-reka; lihat kolom yang belum diisi di [laporan performa](../performa.md).
 
 ## Bukti CI dan Git
 
-CI terakhir yang dapat diverifikasi adalah run **Laravel CI #62**, commit
-`7f303992f55fd8547b2abfaba5ef5f2ba1850b22` pada branch `ci-milestone-m1`,
-berstatus berhasil pada 25 November 2026. Seluruh langkah job yang tercatat,
-termasuk build aset, migrasi, dan langkah test, berstatus sukses:
-[buka run CI](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/actions/runs/45603103968).
-Run tersebut menguji commit terakhir yang sudah di-push, **bukan** perubahan
-Minggu 15 yang saat ini masih lokal. Local suite sesudah perubahan lulus 101
-test (510 assertions); CI baru dapat membuktikan perubahan ini setelah workflow
-dijalankan pada commit yang memuatnya.
+CI untuk commit Minggu 15 adalah run **Laravel CI #64**, commit
+`c897f7b5e6117d7505797f4cd249216e2aea9911` pada branch `ci-milestone-m1`,
+berstatus berhasil pada 2 Desember 2026:
+[buka run CI](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/actions/runs/46882575512).
+Job `laravel-tests` berhasil menyelesaikan build aset, `migrate:fresh --seed`,
+`migrate:refresh`, dan seluruh test CI. Suite lokal untuk perubahan tersebut
+juga lulus 101 test (510 assertions).
 
 Snapshot `git shortlog -sne --all` dicatat pada [README](../../README.md).
-Karena ada 261 commit dengan author bersama `Kelompok 5` dan banyak alias
+Karena ada 276 commit dengan author bersama `Kelompok 5` dan banyak alias
 author, angka tersebut tidak dapat membuktikan pembagian kontribusi per orang.
 Tabel roster historis bukan klaim bahwa setiap identitas shortlog telah cocok
 dengan anggota.
