@@ -17,6 +17,7 @@ class StoreUserRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'nim_nip' => ['nullable', 'string', 'max:50', 'unique:users,nim_nip'],
             'password' => ['required', 'string', 'min:8'],
             'role' => ['required', Rule::in(['admin', 'dosen', 'mahasiswa'])],
         ];

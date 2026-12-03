@@ -77,9 +77,10 @@ class UserController extends Controller
 
         $user->name = $validated['name'];
         $user->email = $validated['email'];
+        $user->nim_nip = $validated['nim_nip'] ?? null;
         $user->role = $validated['role'];
 
-        if ($validated['password'] !== null) {
+        if (! empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
         }
 
