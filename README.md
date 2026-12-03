@@ -81,50 +81,33 @@ Tanpa worker, notifikasi tugas baru dan nilai yang sudah diberikan tetap mengant
 
 Lonceng notifikasi memperbarui jumlah yang belum dibaca setiap 30 detik. Halaman `/notifications` menampilkan notifikasi milik akun yang sedang masuk dan menyediakan aksi tandai dibaca. Rekap nilai tersedia di halaman detail course dosen dan menu **Rekap Nilai** mahasiswa.
 
-## Catatan kontribusi historis
+## Kontribusi yang dapat ditelusuri di riwayat Git
 
-Tabel berikut adalah catatan status Minggu 13, bukan pembagian kerja Minggu 15.
-Identitas commit bersama membatasi kemampuan untuk mengatribusikan seluruh
-pekerjaan historis. Kontribusi Minggu 15 tidak dirinci per anggota tanpa bukti
-yang dapat diverifikasi.
+Tabel ini berisi **contoh commit yang bisa diperiksa**, bukan pembagian eksklusif
+seluruh fitur atau ukuran usaha per anggota. Beberapa perubahan lanjutan
+digabungkan atau dicatat atas author bersama `Kelompok 5`.
 
-| Anggota | Peran/status pada Minggu 13 |
-|---|---|
-| [Muchammad Maulana (10241043)](https://github.com/Muchammad-Maulana) | Anggota aktif A05; saat ini mengerjakan fitur papan peringkat dan lencana ketepatan waktu secara solo, serta tugas Minggu 13. |
-| [Linggar Pramudia (10241039)](https://github.com/Ling9ar) | Kontributor historis; tidak aktif pada pengerjaan Minggu 13. |
-| [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | Kontributor historis; tidak aktif pada pengerjaan Minggu 13. |
-| [Muhammad Daffa Naufarrel Putranada (10241045)](https://github.com/Azroef) | Kontributor historis; tidak aktif pada pengerjaan Minggu 13. |
+| Anggota | Identitas author yang terlihat di Git | Contoh bukti commit |
+|---|---|---|
+| [Muchammad Maulana (10241043)](https://github.com/Muchammad-Maulana) | `Muchammad-Maulana <10241043@student.itk.ac.id>`, `Muchammad Maulana <10241043@student.itk.ac.id>`, dan `Muchammad Maulana <maulana@example.com>` | [29e86db — struktur project dan komponen/view](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/29e86db), [2394298 — struktur folder dokumentasi](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/2394298) |
+| [Linggar Pramudia (10241039)](https://github.com/Ling9ar) | `Ling9ar <linggar.pramudya001@gmail.com>`, `Linggar Pramudya <linggar.pramudya001@gmail.com>`, dan `Linggar Pramudya <linggar@example.com>` | [52bf811 — factory dan seeder](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/52bf811), [5f1d84b — akun demo untuk login](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/5f1d84b), [9c172b1 — throttle dan validasi login](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/9c172b1) |
+| [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | `hanyouji-san <melodivarosa@gmail.com>` | [9fe49a9 — CRUD mata kuliah](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/9fe49a9), [ecc6b44 — route materi dan tugas](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/ecc6b44) |
+| [Muhammad Daffa Naufarrel Putranada (10241045)](https://github.com/Azroef) | Email `daffanaufarrel@gmail.com` muncul dengan nama author `unknown`, `Muhammad Daffa Naufarrel P`, `Muhammad-Daffa-Naufarrel-P`, dan `Azroef`; nama `unknown` sendiri bukan identitas yang terverifikasi | [989dbd5 — CRUD pengguna](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/989dbd5), [f1ded0d — route model binding](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f1ded0d), [730a2f0 — Policy dan query scope](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/730a2f0) |
 
-Snapshot identitas author persis seperti yang dikeluarkan Git:
+### Cara membaca bukti author
 
-```text
+Jalankan dari root repository:
+
+```powershell
 git shortlog -sne --all
+git log --all --format="%h %an <%ae> %s" -- app/Http/Controllers/CourseController.php
+git show -s --format="%h %an <%ae> %s" 9fe49a9
 ```
 
-Snapshot berikut diambil pada 2 Desember 2026 saat branch `ci-milestone-m1`
-berada di commit `c897f7b`, dengan `git shortlog -sne --all`. Snapshot ini
-adalah jumlah commit per identitas author Git pada saat pencatatan, bukan
-jumlah kontribusi personal; commit/ref yang dibuat sesudahnya akan mengubah
-hasil command saat dijalankan kembali.
-
-| Jumlah | Identitas author Git |
-|---:|---|
-| 276 | `Kelompok 5 <kelompok5@example.com>` |
-| 18 | `unknown <daffanaufarrel@gmail.com>` |
-| 14 | `Ling9ar <linggar.pramudya001@gmail.com>` |
-| 11 | `hanyouji-san <melodivarosa@gmail.com>` |
-| 9 | `Linggar Pramudya <linggar@example.com>` |
-| 7 | `Muchammad Maulana <10241043@student.itk.ac.id>` |
-| 5 | `Linggar Pramudya <linggar.pramudya001@gmail.com>` |
-| 5 | `Muchammad-Maulana <10241043@student.itk.ac.id>` |
-| 5 | `Muhammad Daffa Naufarrel P <daffanaufarrel@gmail.com>` |
-| 1 | `Azroef <daffanaufarrel@gmail.com>` |
-| 1 | `Muchammad Maulana <maulana@example.com>` |
-| 1 | `Muhammad-Daffa-Naufarrel-P <daffanaufarrel@gmail.com>` |
-
-Angka di atas adalah jumlah commit per **identitas Git**, bukan ukuran usaha
-atau bukti pembagian tugas. Banyak commit memakai author bersama `Kelompok 5`;
-beberapa orang juga memiliki lebih dari satu nama/email. Karena itu tabel roster
-di atas tidak dapat dipasangkan satu-ke-satu dengan shortlog tanpa bukti
-tambahan seperti pull request, catatan tugas, atau konfirmasi anggota. Perbarui
-snapshot setelah ada commit atau ref baru sebelum menjadikannya bukti terkini.
+`git shortlog` mengelompokkan berdasarkan pasangan **nama author + email**.
+Karena itu satu orang dapat muncul pada beberapa baris alias. `Kelompok 5`
+adalah author bersama dan commit-commitnya tidak boleh dibagi rata atau
+diatribusikan ke anggota tertentu tanpa bukti tambahan. Contoh commit di tabel
+menunjukkan jejak yang dapat ditelusuri, tetapi tidak membuktikan bahwa anggota
+tersebut menulis seluruh versi file saat ini. Untuk mengklaim kepemilikan fitur
+secara spesifik, cocokkan commit/PR dengan diff dan konfirmasi anggota terkait.

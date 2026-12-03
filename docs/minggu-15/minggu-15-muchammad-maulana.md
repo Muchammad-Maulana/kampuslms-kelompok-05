@@ -89,11 +89,12 @@ Job `laravel-tests` berhasil menyelesaikan build aset, `migrate:fresh --seed`,
 `migrate:refresh`, dan seluruh test CI. Suite lokal untuk perubahan tersebut
 juga lulus 101 test (510 assertions).
 
-Snapshot `git shortlog -sne --all` dicatat pada [README](../../README.md).
-Karena ada 276 commit dengan author bersama `Kelompok 5` dan banyak alias
-author, angka tersebut tidak dapat membuktikan pembagian kontribusi per orang.
-Tabel roster historis bukan klaim bahwa setiap identitas shortlog telah cocok
-dengan anggota.
+README mencatat contoh commit terverifikasi beserta nama/email author Git.
+`git shortlog -sne --all` dapat menampilkan beberapa alias untuk satu anggota
+dan banyak commit dengan author bersama `Kelompok 5`; karena itu hitungan
+shortlog tidak dijadikan klaim pembagian kontribusi per orang. Pemetaan contoh
+commit di README tetap dibatasi pada jejak yang dapat diperiksa dan perlu
+konfirmasi anggota bila atribusinya tidak jelas.
 
 ## Catatan kualitas dan batas bukti
 

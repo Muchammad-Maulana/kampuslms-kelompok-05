@@ -369,62 +369,79 @@ bersama.
 [CoursePolicy.php](../../app/Policies/CoursePolicy.php) ·
 [pemetaan alias di learn.md](../learn.md)
 
-## 5. Tunjukkan bahwa tabel pembagian di README cocok dengan `git shortlog`
+## 5. Jelaskan hubungan tabel kontribusi README dengan `git shortlog`
 
 ### Jawaban dan status
 
-Lakukan langkah ini dari **root repository yang sama** dengan README:
+README sekarang memuat contoh commit yang dapat ditelusuri per anggota dan
+identitas author yang terlihat di Git. README **tidak** mengklaim bahwa jumlah
+commit adalah jumlah kontribusi seseorang, karena banyak commit memakai author
+bersama `Kelompok 5` dan sebagian anggota memiliki alias.
+
+Lakukan pemeriksaan dari **root repository yang sama** dengan README:
 
 ```powershell
 git shortlog -sne --all
 ```
 
-Pada snapshot 2 Desember 2026 yang dicatat di README, baris-baris teratas
-keluarannya adalah:
+`git shortlog` menampilkan jumlah lalu nama dan email author Git. Cocokkan
+identitas yang tertulis pada kolom README dengan baris shortlog. Contoh yang
+perlu dikenali:
 
 ```text
-276  Kelompok 5 <kelompok5@example.com>
-18   unknown <daffanaufarrel@gmail.com>
-14   Ling9ar <linggar.pramudya001@gmail.com>
-11   hanyouji-san <melodivarosa@gmail.com>
-9    Linggar Pramudya <linggar@example.com>
-7    Muchammad Maulana <10241043@student.itk.ac.id>
+Muchammad-Maulana <10241043@student.itk.ac.id>
+Ling9ar <linggar.pramudya001@gmail.com>
+hanyouji-san <melodivarosa@gmail.com>
+unknown <daffanaufarrel@gmail.com>
+Kelompok 5 <kelompok5@example.com>
 ```
 
-Di README ada tabel bernama **Snapshot identitas author Git**. Cocokkan
-**jumlah, nama, dan email setiap baris**, bukan hanya enam baris contoh di atas.
-Tabel harus sama urutan/isinya dengan hasil command pada saat snapshot dibuat.
-Jika sudah ada commit atau ref baru dan angka berbeda, perbarui snapshot atau
-jelaskan bahwa yang ditampilkan adalah snapshot tanggal 2 Desember, bukan hasil
-terkini.
+Beberapa identitas di shortlog muncul pada lebih dari satu baris karena nama
+atau email author berbeda. Tabel README mengelompokkan alias berdasarkan bukti
+commit yang bisa ditunjukkan. Contohnya, `9fe49a9` harus keluar dengan judul
+`CRUD mata kuliah` dan author `hanyouji-san <melodivarosa@gmail.com>`. Periksa
+commit tertentu dengan:
+
+```powershell
+git show -s --format="%h %an <%ae> %s" 9fe49a9
+git show -s --format="%h %an <%ae> %s" 52bf811
+git show -s --format="%h %an <%ae> %s" 730a2f0
+git show -s --format="%h %an <%ae> %s" 29e86db
+```
+
+Hasil perintah itu memberi bukti langsung hash, nama author, email, dan judul
+commit yang dirujuk oleh tabel README.
 
 ### Yang dibuktikan dan yang tidak
 
-- Tabel snapshot membuktikan **identitas author dan jumlah commit yang
-  dilaporkan Git pada tanggal pencatatan**.
-- Tabel roster anggota di bagian atas README adalah catatan anggota/status,
-  **bukan** hasil yang dapat dipasangkan satu-ke-satu dengan shortlog.
-- `276` commit tercatat atas nama bersama `Kelompok 5`; selain itu, beberapa
-  anggota muncul dengan alias berbeda. Karena itu shortlog **tidak
-  membuktikan** pembagian semua fitur atau beban kerja per anggota.
+- Commit contoh dan `git show` membuktikan author yang tercatat untuk commit
+  tersebut.
+- `git shortlog` membuktikan jumlah commit per **identitas Git yang persis**,
+  bukan siapa yang menulis setiap baris kode atau seberapa besar kontribusinya.
+- Author `Kelompok 5` tidak dapat dialokasikan ke salah satu anggota tanpa
+  bukti tambahan. Nama author `unknown` juga tidak cukup untuk mengidentifikasi
+  seseorang; email dan catatan repository hanya memberi petunjuk yang perlu
+  dikonfirmasi.
 
-Jika dosen meminta “apakah tabel pembagian orang cocok?”, jawaban yang benar:
-**belum bisa dicocokkan sepenuhnya hanya dari shortlog**. Tunjukkan dua tabelnya,
-jelaskan keterbatasan author bersama/alias, lalu gunakan PR, catatan tugas, atau
-konfirmasi anggota untuk membuktikan atribusi spesifik. Jangan membagikan 276
-commit kelompok ke nama anggota dengan tebakan.
+Jika dosen bertanya apakah tabel kontribusi membuktikan pembagian kerja setiap
+anggota, jawab: **belum sepenuhnya**. Tampilkan tabel kontribusi di README, lalu
+cocokkan identitas author yang tertulis dengan output `git shortlog`. Untuk
+membuktikan satu contoh commit, jalankan `git show` pada hash tersebut.
+Terangkan keterbatasan author bersama dan alias; gunakan PR, catatan tugas,
+atau konfirmasi anggota untuk membuktikan atribusi spesifik. README menyajikan
+contoh kontribusi yang memiliki jejak, bukan pembagian total semua commit.
 
 ### Urutan demonstrasi di layar
 
 1. Tampilkan root repository dan README.
 2. Buka PowerShell pada folder yang sama dan jalankan perintah `git shortlog`.
-3. Tampilkan bagian tabel snapshot di README.
-4. Cocokkan beberapa baris yang terlihat di layar; jika penguji meminta,
-   lanjutkan mencocokkan semua alias.
-5. Tunjukkan catatan batas bukti di bawah tabel README dan ucapkan bahwa jumlah
-   commit bukan ukuran kontribusi.
+3. Tampilkan tabel **Kontribusi yang dapat ditelusuri di riwayat Git**.
+4. Jalankan `git show` untuk salah satu hash di README dan cocokkan nama/email
+   author serta judul commit.
+5. Tunjukkan catatan bahwa commit `Kelompok 5` dan alias tidak dapat dibagi
+   begitu saja; jangan mengklaim hitungan commit sebagai ukuran kontribusi.
 
-**Bukti klik:** [README dan snapshot](../../README.md) ·
+**Bukti klik:** [README dan contoh kontribusi](../../README.md) ·
 [dokumentasi `git shortlog`](https://git-scm.com/docs/git-shortlog)
 
 ## 6. Seluruh test hijau? Tunjukkan keluaran CI terakhir
