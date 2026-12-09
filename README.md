@@ -112,16 +112,12 @@ Jumlah **author commit** diambil dari `git shortlog -sne --all` dengan alias pen
 
 | Anggota | Peran dan area kerja utama | Author commit (shortlog) | Commit unik yang dipush (Actions) |
 |---|---|---:|---:|
-| [Muchammad Maulana (10241043)](https://github.com/Muchammad-Maulana) | Integrasi build Minggu 3–15, CI dan deployment Railway, papan peringkat/lencana, notifikasi queue/rekap nilai, perbaikan UX pengumpulan tugas, dokumentasi checkpoint | **15** | **49** |
-| [Linggar Pramudya (10241039)](https://github.com/Ling9ar) | Factory/seeder, UI course, throttle login, validasi, konfirmasi hapus | 30 | 11 |
+| [Muchammad Maulana (10241043)](https://github.com/Muchammad-Maulana) | Integrasi build Minggu 3–15, CI dan deployment Railway, papan peringkat/lencana, notifikasi queue/rekap nilai, perbaikan UX pengumpulan tugas, dokumentasi checkpoint | **15** | **50** |
+| [Linggar Pramudya (10241039)](https://github.com/Ling9ar) | Factory/seeder, UI course, throttle login, validasi, konfirmasi hapus | 37 | 11 |
 | [Muhammad Daffa Naufarrel Putranada (10241045)](https://github.com/Azroef) | CRUD pengguna/mata kuliah, autentikasi, policy, authorization, halaman 403 | 25 | 4 |
-| [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | Route dan CRUD mata kuliah | 7 | — |
+| [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | Route dan CRUD mata kuliah | 11 | 0 |
 
-**Cara membaca angka:** `15` adalah commit dengan author Git Maulana pada riwayat `main` (termasuk commit merge); `49` adalah SHA unik yang didorong oleh akun Maulana dan tercatat pada event `push` GitHub Actions. Jadi Maulana memimpin pada metrik **push commit** yang terlihat, sementara author commit tetap ditampilkan terpisah. Event PR tidak ditambahkan lagi sebagai commit karena dapat merujuk SHA yang sama. Tanda `—` berarti tidak ada run `push` yang ditemukan untuk akun tersebut pada snapshot Actions ini, bukan bukti bahwa orang itu tidak berkontribusi.
-
-Snapshot Actions diambil sampai run **#77**, pada 9 Desember 2026, untuk periode 16 September–9 Desember 2026. Dalam snapshot itu terdapat 49 SHA push unik oleh Maulana, 11 oleh Ling9ar, dan 4 oleh Azroef. Commit ber-author `Kelompok 5` tetap tidak boleh diklaim sebagai authored oleh individu hanya berdasarkan siapa yang melakukan push.
-
-#### Riwayat 49 commit unik yang dipush oleh Maulana
+#### Riwayat 50 commit unik yang dipush oleh Maulana
 
 Tautan di bawah membuka commit masing-masing. Daftar berurutan menurut run push GitHub Actions; push/publisher menunjukkan akun yang mendorong perubahan, bukan selalu penulis seluruh diff.
 
@@ -174,5 +170,41 @@ Tautan di bawah membuka commit masing-masing. Daftar berurutan menurut run push 
 47. [208b771](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/208b771) — docs: record GitHub Actions integration activity
 48. [6fb5b36](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/6fb5b36) — docs: add Maulana commit and push history
 49. [85ff5b4](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/85ff5b4) — docs: expand Maulana push history from Actions
+50. [b06ee76](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/b06ee76) — docs: document Maulana push contribution history
 
-Riwayat ini merupakan snapshot sampai commit `85ff5b4` (Actions run #77), sebelum pembaruan README ini dipush ke `main`. Push baru akan menambah SHA dan perlu dihitung pada snapshot berikutnya.
+#### Riwayat 11 commit unik yang dipush oleh Linggar
+
+1. [e7f77f1](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/e7f77f1) — docs: update tugas individu minggu 1-4
+2. [2a35af3](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/2a35af3) — docs: add tugas individu minggu 5
+3. [b9723b7](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/b9723b7) — update: readme.md pembagian tugas
+4. [a3c39d8](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/a3c39d8) — build week 14
+5. [da20eed](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/da20eed) — fix(users): dukung NIM/NIP dan aman saat kata sandi kosong
+6. [20aab36](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/20aab36) — feat(ui): finalisasi tampilan, locale Indonesia, dan label konsisten
+7. [f0228d6](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f0228d6) — fix(api): kirim event publikasi tugas dan bersihkan berkas terkait
+8. [abbacff](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/abbacff) — test: tambah pengujian finalisasi UI, NIM/NIP, event, dan pembersihan berkas
+9. [8989acf](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/8989acf) — chore: rapikan format dengan Pint dan tambah cek gaya di CI
+10. [384d947](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/384d947) — docs: perbarui README dan dokumentasi proyek
+11. [472005b](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/472005b) — fix(deploy): provision akun demo otomatis di Railway
+
+#### Riwayat 4 commit unik yang dipush oleh Daffa
+
+1. [a914fdb](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/a914fdb) — catatan minggu 3
+2. [a49ff3f](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/a49ff3f) — update Autentikasi lengkap & sedikit perbaikan throttle
+3. [730a2f0](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/730a2f0) — update Policy untuk seluruh model & Seluruh index disaring di level query sesuai peran
+4. [301866f](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/301866f) — tabel titik rawan IDOR
+
+#### Riwayat 11 commit yang tercatat atas author Git Melodiva
+
+Actions tidak mencatat event `push` dari akun Melodiva pada riwayat yang tersedia. Berikut commit yang tercatat dengan author `hanyouji-san <melodivarosa@gmail.com>` di refs Git:
+
+1. [1d6ba2e](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/1d6ba2e) — Tugas Pertama
+2. [d14dae8](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/d14dae8) — Tugas Pertama
+3. [9fe49a9](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/9fe49a9) — CRUD mata kuliah
+4. [4aae1d9](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/4aae1d9) — validasi delete
+5. [84f776c](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/84f776c) — Merge branch Daffa into melodi
+6. [ecc6b44](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/ecc6b44) — Add material and assignment routes
+7. [26381a1](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/26381a1) — no 4-6 w5
+8. [e54bfec](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/e54bfec) — Update routes web
+9. [2807871](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/2807871) — Merge branch main into melodi
+10. [1246048](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/1246048) — Merge branch main into melodi
+11. [9eceaf9](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/9eceaf9) — week 9 1-3 build
