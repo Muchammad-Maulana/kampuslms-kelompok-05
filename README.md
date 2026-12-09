@@ -108,13 +108,71 @@ Panduan Railway, variabel environment, queue worker, volume berkas privat, dan c
 
 ## Anggota dan Kontribusi
 
-Jumlah commit diambil dari `git shortlog -sne --all` (termasuk alias penulis). Angka ini hanya indikator aktivitas, bukan ukuran mutu kontribusi.
+Jumlah **author commit** diambil dari `git shortlog -sne --all` dengan alias penulis yang cocok digabungkan. Kolom push dihitung terpisah dari event `push` GitHub Actions berdasarkan akun actor dan SHA unik. Angka keduanya menunjukkan aktivitas yang berbeda, bukan ukuran mutu kontribusi.
 
-| Anggota | Peran utama | Commit tercatat |
-|---|---|---:|
-| [Linggar Pramudya (10241039)](https://github.com/Ling9ar) | Factory/seeder, UI course, throttle login, validasi, konfirmasi hapus | 30 |
-| [Muhammad Daffa Naufarrel Putranada (10241045)](https://github.com/Azroef) | CRUD pengguna/mata kuliah, autentikasi, policy, authorization, halaman 403 | 25 |
-| [Muchammad Maulana (10241043)](https://github.com/Muchammad-Maulana) | Papan peringkat, lencana, notifikasi queue, rekap nilai | 15 |
-| [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | Route dan CRUD mata kuliah | 7 |
+| Anggota | Peran dan area kerja utama | Author commit (shortlog) | Commit unik yang dipush (Actions) |
+|---|---|---:|---:|
+| [Muchammad Maulana (10241043)](https://github.com/Muchammad-Maulana) | Integrasi build Minggu 3–15, CI dan deployment Railway, papan peringkat/lencana, notifikasi queue/rekap nilai, perbaikan UX pengumpulan tugas, dokumentasi checkpoint | **15** | **49** |
+| [Linggar Pramudya (10241039)](https://github.com/Ling9ar) | Factory/seeder, UI course, throttle login, validasi, konfirmasi hapus | 30 | 11 |
+| [Muhammad Daffa Naufarrel Putranada (10241045)](https://github.com/Azroef) | CRUD pengguna/mata kuliah, autentikasi, policy, authorization, halaman 403 | 25 | 4 |
+| [Melodiva Rosananda (10241041)](https://github.com/melodivarosa) | Route dan CRUD mata kuliah | 7 | — |
 
-Sebagian commit lama memakai identitas bersama `Kelompok 5`, sehingga riwayat Git tidak dapat membagi seluruh pekerjaan lama secara pasti. Dokumentasi per minggu dan riwayat PR tetap menjadi bukti pendukung.
+**Cara membaca angka:** `15` adalah commit dengan author Git Maulana pada riwayat `main` (termasuk commit merge); `49` adalah SHA unik yang didorong oleh akun Maulana dan tercatat pada event `push` GitHub Actions. Jadi Maulana memimpin pada metrik **push commit** yang terlihat, sementara author commit tetap ditampilkan terpisah. Event PR tidak ditambahkan lagi sebagai commit karena dapat merujuk SHA yang sama. Tanda `—` berarti tidak ada run `push` yang ditemukan untuk akun tersebut pada snapshot Actions ini, bukan bukti bahwa orang itu tidak berkontribusi.
+
+Snapshot Actions diambil sampai run **#77**, pada 9 Desember 2026, untuk periode 16 September–9 Desember 2026. Dalam snapshot itu terdapat 49 SHA push unik oleh Maulana, 11 oleh Ling9ar, dan 4 oleh Azroef. Commit ber-author `Kelompok 5` tetap tidak boleh diklaim sebagai authored oleh individu hanya berdasarkan siapa yang melakukan push.
+
+#### Riwayat 49 commit unik yang dipush oleh Maulana
+
+Tautan di bawah membuka commit masing-masing. Daftar berurutan menurut run push GitHub Actions; push/publisher menunjukkan akun yang mendorong perubahan, bukan selalu penulis seluruh diff.
+
+1. [e92de3b](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/e92de3b) — ci: add Laravel CI for milestone m1
+2. [f330288](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f330288) — docs: add week 3 break fix notes
+3. [cc05abe](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/cc05abe) — feat: complete week 3 CRUD features
+4. [29f62b7](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/29f62b7) — feat: align week 4 build with project contract
+5. [3c73257](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/3c73257) — feat: complete week 5 role-based access
+6. [f83da4a](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f83da4a) — docs: add week 5 build notes
+7. [fbb19d2](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/fbb19d2) — feat: complete week 5 role dashboards
+8. [0985a41](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/0985a41) — merge: integrate main with week 5 build
+9. [e03baee](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/e03baee) — Merge pull request #7 from Azroef/ci-milestone-m1
+10. [d650dd4](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/d650dd4) — feat: complete week 6 REST API
+11. [ffb1347](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/ffb1347) — docs: add week 6 read break fix guide
+12. [05dfafa](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/05dfafa) — Merge pull request #8 from Azroef/ci-milestone-m1
+13. [f9d26d6](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f9d26d6) — feat: complete week 7 material and assignment build
+14. [21d8237](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/21d8237) — fix: make Week 7 authz demo self-cleaning
+15. [256cc95](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/256cc95) — fix: add environment example for CI
+16. [c48bd42](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/c48bd42) — fix: build vite assets in CI
+17. [6e7bacd](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/6e7bacd) — Merge pull request #9 from Azroef/ci-milestone-m1
+18. [e80c9fe](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/e80c9fe) — feat: complete week 7 features and submission workflow
+19. [2ed8678](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/2ed8678) — Merge pull request #10 from Azroef/ci-milestone-m1
+20. [34f638a](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/34f638a) — docs: expand week 9 checkpoint answers
+21. [41b971f](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/41b971f) — feat: complete week nine file handling and docs
+22. [0416aa3](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/0416aa3) — docs: add week 7 auth and authorization notes
+23. [ac8082a](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/ac8082a) — Merge pull request #11 from Azroef/ci-milestone-m1
+24. [e80ad73](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/e80ad73) — feat: add week ten queued notifications and grade reports
+25. [f81d17e](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/f81d17e) — Merge pull request #12 from Azroef/ci-milestone-m1
+26. [b14d0f4](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/b14d0f4) — feat: optimize week eleven performance
+27. [fc58a4b](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/fc58a4b) — docs: expand week eleven implementation guide
+28. [b5f7c53](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/b5f7c53) — feat: add Railway deployment support
+29. [8ebf067](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/8ebf067) — Merge pull request #13 from Azroef/ci-milestone-m1
+30. [1b24ed7](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/1b24ed7) — fix: disable conflicting Apache MPM modules
+31. [27741ad](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/27741ad) — fix: verify Apache uses a single MPM
+32. [4f6c566](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/4f6c566) — fix: enforce Apache MPM at startup
+33. [4125669](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/4125669) — fix: trust Railway forwarded HTTPS headers
+34. [70897f4](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/70897f4) — fix: run database migrations before Railway deploys
+35. [226bf7f](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/226bf7f) — docs: record verified Railway deployment status
+36. [d2184c2](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/d2184c2) — feat: add A05 course leaderboard and week 13 workflow
+37. [5d9cdf6](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/5d9cdf6) — Merge pull request #14 from Muchammad-Maulana/ci-milestone-m1
+38. [0247929](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/0247929) — docs: update week 13 progress
+39. [cb3280d](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/cb3280d) — fix: redirect logout to login and add week 14 testing docs
+40. [b118973](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/b118973) — feat: add safe demo course content seeder
+41. [af356ac](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/af356ac) — fix: improve submission upload feedback and limits
+42. [7f30399](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/7f30399) — feat: improve assignment list and submission status UI
+43. [c897f7b](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/c897f7b) — docs: complete week 15 integration polish
+44. [ae67f45](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/ae67f45) — docs: expand week 15 checkpoint walkthrough
+45. [dfe9123](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/dfe9123) — docs: align contributor notes with git history
+46. [2c88b70](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/2c88b70) — docs: update contributor summary from shortlog
+47. [208b771](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/208b771) — docs: record GitHub Actions integration activity
+48. [6fb5b36](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/6fb5b36) — docs: add Maulana commit and push history
+49. [85ff5b4](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/commit/85ff5b4) — docs: expand Maulana push history from Actions
+
+Riwayat ini merupakan snapshot sampai commit `85ff5b4` (Actions run #77), sebelum pembaruan README ini dipush ke `main`. Push baru akan menambah SHA dan perlu dihitung pada snapshot berikutnya.
