@@ -96,11 +96,12 @@ tersebut hanya indikator aktivitas, bukan ukuran mutu atau porsi kontribusi;
 peran fitur tetap perlu dicocokkan dengan riwayat commit/diff dan dikonfirmasi
 jika atribusinya tidak jelas.
 
-Aktivitas integrasi dicatat terpisah dari author commit. Pada potongan 24 entri
-`Laravel CI` yang ditinjau, akun Muchammad Maulana muncul sebagai actor pada
-18 entri (14 entri commit push dan 4 event PR). Ini menunjukkan aktivitas
-push/integrasi yang tinggi pada potongan tersebut, tetapi bukan 18 commit unik:
-event PR bukan commit dan satu perubahan dapat memicu lebih dari satu run.
+Aktivitas integrasi dicatat terpisah dari author commit. Pemeriksaan seluruh
+riwayat `Laravel CI` yang tersedia pada 3 Desember 2026 menemukan 61 run dengan
+actor Muchammad Maulana: 48 run `push` dengan SHA commit unik dan 13 run
+`pull_request`, selama 16 September–3 Desember 2026. Ini menunjukkan aktivitas
+push/integrasi yang luas, tetapi bukan jumlah commit authored; run PR dapat
+menggunakan SHA yang sama seperti run push. Daftar hash push ada di README.
 
 ## Catatan kualitas dan batas bukti
 

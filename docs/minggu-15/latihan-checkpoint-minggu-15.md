@@ -415,20 +415,20 @@ versi fitur.
 
 ### Memeriksa aktivitas push dan integrasi
 
-Buka [riwayat GitHub Actions](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/actions)
-dan lihat potongan `Laravel CI` run #1–#24 yang menjadi bukti pada README.
-Dalam 24 entri tersebut, Muchammad Maulana tercatat sebagai actor pada 18:
-14 entri commit push dan 4 event PR (`opened` atau `synchronize`). Ini
-mendukung bahwa aktivitas push/integrasinya paling sering pada potongan yang
-diperiksa. Jangan menjumlahkan 18 event itu sebagai 18 commit unik: event PR
-bukan commit, dan satu commit dapat memicu lebih dari satu run.
+Buka [riwayat GitHub Actions](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/actions).
+Pemeriksaan semua run `Laravel CI` yang tersedia pada 3 Desember 2026 menemukan
+61 run dengan actor Muchammad Maulana: 48 run `push` dengan SHA commit unik dan
+13 run `pull_request`, sepanjang 16 September–3 Desember 2026. Riwayat dan hash
+push dirinci di README. Jangan menjumlahkan 13 event PR sebagai commit tambahan:
+event PR dapat memakai SHA yang sama seperti run push.
 
 ### Yang dibuktikan dan yang tidak
 
 - `git shortlog` membuktikan jumlah commit per **identitas Git yang persis**;
   angka pada README adalah penjumlahan alias yang dipetakan ke anggota.
-- Daftar GitHub Actions menunjukkan actor/pusher untuk run yang terlihat;
-  angka tersebut adalah aktivitas push/integrasi, bukan jumlah commit authored.
+- Daftar GitHub Actions menunjukkan actor/pusher: dalam snapshot yang diperiksa
+  ada 48 SHA unik pada push oleh Maulana. Angka tersebut adalah aktivitas
+  push/integrasi, bukan jumlah commit authored.
 - Commit author bersama `Kelompok 5` tidak boleh dialokasikan ke anggota
   tertentu tanpa bukti tambahan.
 - Jumlah commit tidak membuktikan mutu, porsi kerja, atau kepemilikan seluruh
@@ -437,11 +437,11 @@ bukan commit, dan satu commit dapat memicu lebih dari satu run.
 Jika dosen bertanya apakah tabel kontribusi membuktikan pembagian kerja setiap
 anggota secara lengkap, jawab: **belum**. Bedakan dua bukti: `git shortlog`
 menunjukkan author commit, sedangkan Actions menunjukkan siapa yang melakukan
-push atau memicu event PR. Pada potongan Actions yang diperiksa, Maulana paling
-sering muncul sebagai actor; itu mendukung aktivitas integrasinya, tetapi tidak
-mengubah hitungan author commit. Commit bersama tidak dibagi rata. Jika diminta
-membuktikan peran fitur, buka commit/diff terkait dan gunakan PR, catatan tugas,
-atau konfirmasi anggota sebagai bukti tambahan.
+push atau memicu event PR. Snapshot Actions menemukan 48 SHA unik pada push
+oleh Maulana; ini menunjukkan riwayat push/integrasi lebih luas daripada hitungan
+author Git, tetapi tidak mengubah author commit menjadi Maulana. Commit bersama
+tidak dibagi rata. Jika diminta membuktikan peran fitur, buka commit/diff terkait
+dan gunakan PR, catatan tugas, atau konfirmasi anggota sebagai bukti tambahan.
 
 ### Urutan demonstrasi di layar
 
@@ -451,10 +451,10 @@ atau konfirmasi anggota sebagai bukti tambahan.
 4. Cocokkan baris alias pada `git shortlog` dan tunjukkan penjumlahan untuk
    satu anggota.
 5. Buka riwayat [GitHub Actions](https://github.com/Muchammad-Maulana/kampuslms-kelompok-05/actions)
-   dan tunjukkan aktivitas push/PR Muchammad Maulana pada potongan run yang
-   dicatat di README.
-6. Tegaskan bahwa `shortlog` dan Actions mengukur hal berbeda, commit
-   `Kelompok 5` tidak dialokasikan, dan jumlah commit bukan ukuran mutu.
+   dan tunjukkan ringkasan 48 push SHA unik serta 13 run PR di README.
+6. Tegaskan bahwa `shortlog` dan Actions mengukur hal berbeda; 13 run PR bukan
+   13 commit tambahan, commit `Kelompok 5` tidak dialokasikan, dan jumlah
+   aktivitas bukan ukuran mutu.
 
 **Bukti klik:** [README dan tabel kontribusi](../../README.md) ·
 [dokumentasi `git shortlog`](https://git-scm.com/docs/git-shortlog)
